@@ -1,6 +1,12 @@
 import { NextResponse } from "next/server";
 
-import { BILLING_PLANS, isBillingPlan } from "@/lib/billing";
+import {
+  BILLING_PLANS,
+  CYBER_MONDAY,
+  cyberMondayPriceCents,
+  isBillingPlan,
+  isCyberMondayActive,
+} from "@/lib/billing";
 import { requireAuthenticatedInsforgeUser } from "@/lib/server-insforge-auth";
 import { getStripe } from "@/lib/stripe";
 import {
@@ -10,6 +16,7 @@ import {
 
 type CheckoutPayload = {
   plan?: string;
+  promo?: string;
 };
 
 function isCheckoutPayload(value: unknown): value is CheckoutPayload {
@@ -31,8 +38,19 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "App user not found in Strapi." }, { status: 404 });
     }
 
+    if (body.promo !== undefined && body.promo !== CYBER_MONDAY.id) {
+      return NextResponse.json({ error: "Invalid promo." }, { status: 400 });
+    }
+
+    const promoApplied = body.promo === CYBER_MONDAY.id;
+
+    if (promoApplied && !isCyberMondayActive()) {
+      return NextResponse.json({ error: "The Cyber Monday offer has ended." }, { status: 410 });
+    }
+
     const stripe = getStripe();
     const plan = BILLING_PLANS[body.plan];
+    const unitAmount = promoApplied ? cyberMondayPriceCents(plan.priceCents) : plan.priceCents;
     let customerId = appUser.stripeCustomerId ?? null;
 
     if (!customerId) {
@@ -55,13 +73,17 @@ export async function POST(request: Request) {
           price_data: {
             currency: "usd",
             product_data: {
-              description: `Omni AI ${plan.label} subscription`,
-              name: `Omni AI ${plan.label} Plan`,
+              description: promoApplied
+                ? `Omni AI ${plan.label} subscription at the Cyber Monday price. This amount renews each ${plan.interval}.`
+                : `Omni AI ${plan.label} subscription`,
+              name: promoApplied
+                ? `Omni AI ${plan.label} Plan (Cyber Monday)`
+                : `Omni AI ${plan.label} Plan`,
             },
             recurring: {
               interval: plan.interval,
             },
-            unit_amount: plan.priceCents,
+            unit_amount: unitAmount,
           },
           quantity: 1,
         },
@@ -70,6 +92,7 @@ export async function POST(request: Request) {
         appUserDocumentId: appUser.documentId,
         billingPlan: body.plan,
         insforgeUserId: user.id,
+        promo: promoApplied ? CYBER_MONDAY.id : "",
       },
       mode: "subscription",
       subscription_data: {
@@ -77,6 +100,7 @@ export async function POST(request: Request) {
           appUserDocumentId: appUser.documentId,
           billingPlan: body.plan,
           insforgeUserId: user.id,
+          promo: promoApplied ? CYBER_MONDAY.id : "",
         },
       },
       success_url: `${appUrl}/dashboard/billing?checkout=success`,

@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { ArrowRight, BookOpen, MessageCircle, Send, Sparkles, X } from "lucide-react";
 import { useState } from "react";
 
@@ -26,6 +27,7 @@ const STARTER_PROMPTS = [
 ];
 
 export function CourseGuideChat() {
+  const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
   const [input, setInput] = useState("");
   const [isThinking, setIsThinking] = useState(false);
@@ -95,6 +97,10 @@ export function CourseGuideChat() {
       setNextMessageId((currentId) => currentId + 1);
       setIsThinking(false);
     }
+  }
+
+  if (pathname === "/cyber-monday") {
+    return null;
   }
 
   return (

@@ -1,6 +1,6 @@
 import { buildAuthenticatedHeaders } from "@/lib/authenticated-fetch";
 
-import type { BillingPlan } from "@/lib/billing";
+import { CYBER_MONDAY, type BillingPlan } from "@/lib/billing";
 
 type BillingStatusResponse = {
   billing?: {
@@ -35,9 +35,12 @@ export async function fetchBillingStatus() {
   return payload.billing;
 }
 
-export async function createCheckoutSession(plan: BillingPlan) {
+export async function createCheckoutSession(
+  plan: BillingPlan,
+  options?: { promo?: typeof CYBER_MONDAY.id },
+) {
   const response = await fetch("/api/billing/checkout", {
-    body: JSON.stringify({ plan }),
+    body: JSON.stringify({ plan, promo: options?.promo }),
     headers: buildAuthenticatedHeaders({
       "Content-Type": "application/json",
     }),

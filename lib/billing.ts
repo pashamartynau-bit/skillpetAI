@@ -13,6 +13,29 @@ export const BILLING_PLANS = {
   },
 } as const;
 
+export const CYBER_MONDAY = {
+  id: "cyber-monday",
+  code: "CYBER40",
+  percentOff: 40,
+  endsAt: "2026-12-14T07:59:59.000Z",
+  endsLabel: "Sunday, December 13 at 11:59 PM Pacific",
+} as const;
+
+export function isCyberMondayActive(now = Date.now()) {
+  return now <= Date.parse(CYBER_MONDAY.endsAt);
+}
+
+export function cyberMondayPriceCents(priceCents: number) {
+  return Math.round((priceCents * (100 - CYBER_MONDAY.percentOff)) / 100);
+}
+
+export function formatUsd(cents: number) {
+  return new Intl.NumberFormat("en-US", {
+    style: "currency",
+    currency: "USD",
+  }).format(cents / 100);
+}
+
 export const COURSE_ACCESS_TYPES = {
   free: "free",
   freemium: "freemium",
