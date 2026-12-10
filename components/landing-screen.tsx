@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import type { UserSchema } from "@insforge/sdk";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { FUTURE_SKILL_PATH } from "@/lib/ai-courses";
 import { getInsforgeBrowserClient } from "@/lib/insforge-browser";
 import { cn } from "@/lib/utils";
 
@@ -252,6 +253,7 @@ export function LandingScreen() {
           {/* Desktop Links */}
           <div className="hidden md:flex items-center gap-8">
             <a href="#courses" className="text-sm font-semibold text-[#5a705d] hover:text-[#102312] transition-colors">Courses</a>
+            <a href="#future-skills" className="text-sm font-semibold text-[#5a705d] hover:text-[#102312] transition-colors">Future skills</a>
             <a href="#features" className="text-sm font-semibold text-[#5a705d] hover:text-[#102312] transition-colors">How it works</a>
             <a href="#companions" className="text-sm font-semibold text-[#5a705d] hover:text-[#102312] transition-colors">Companions</a>
             <a href="#pricing" className="text-sm font-semibold text-[#5a705d] hover:text-[#102312] transition-colors">Pricing</a>
@@ -320,6 +322,13 @@ export function LandingScreen() {
               className="text-base font-semibold text-[#5a705d] hover:text-[#102312]"
             >
               Courses
+            </a>
+            <a
+              href="#future-skills"
+              onClick={() => setIsMobileMenuOpen(false)}
+              className="text-base font-semibold text-[#5a705d] hover:text-[#102312]"
+            >
+              Future skills
             </a>
             <a 
               href="#features" 
@@ -445,11 +454,11 @@ export function LandingScreen() {
 
               <div className="pt-6 grid grid-cols-3 gap-4 border-t border-[#102312]/10 max-w-md mx-auto lg:mx-0">
                 <div>
-                  <p className="text-2xl sm:text-3xl font-bold font-heading text-[#102312]">5</p>
+                  <p className="text-2xl sm:text-3xl font-bold font-heading text-[#102312]">11</p>
                   <p className="text-xs text-[#5a705d]">AI courses</p>
                 </div>
                 <div>
-                  <p className="text-2xl sm:text-3xl font-bold font-heading text-[#102312]">17</p>
+                  <p className="text-2xl sm:text-3xl font-bold font-heading text-[#102312]">39</p>
                   <p className="text-xs text-[#5a705d]">Short chapters</p>
                 </div>
                 <div>
@@ -583,6 +592,52 @@ export function LandingScreen() {
                 </span>
               </Link>
             ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="future-skills" className="scroll-mt-28 pb-20 sm:pb-28">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="max-w-3xl space-y-3">
+            <span className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-[#3cc74f]">Future demand</span>
+            <h2 className="font-heading text-3xl font-bold tracking-tight text-[#102312] sm:text-4xl">
+              Skills that stay useful as AI speeds up the parts
+            </h2>
+            <p className="text-base leading-7 text-[#5a705d]">
+              Each row is a short course. The bar is a demand score from 0 to 10, and the horizon is how long that skill keeps paying off.
+            </p>
+          </div>
+
+          <div className="mt-8 overflow-hidden rounded-[1.75rem] border border-[#102312]/10 bg-white">
+            <div className="hidden grid-cols-[minmax(0,1.3fr)_110px_150px_minmax(0,1.4fr)] gap-4 border-b border-[#102312]/10 px-6 py-3 font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#5a705d] md:grid">
+              <span>Skill</span>
+              <span>Horizon</span>
+              <span>Demand</span>
+              <span>How it helps you win</span>
+            </div>
+            <ul>
+              {FUTURE_SKILL_PATH.map((skill) => (
+                <li key={skill.href} className="border-b border-[#102312]/8 last:border-b-0">
+                  <Link
+                    href={skill.href}
+                    className="grid gap-3 px-5 py-5 transition hover:bg-[#f5f9f0] md:grid-cols-[minmax(0,1.3fr)_110px_150px_minmax(0,1.4fr)] md:items-center md:px-6"
+                  >
+                    <span className="font-heading text-lg font-bold text-[#102312]">{skill.name}</span>
+                    <span className="text-sm font-semibold text-[#5a705d]">{skill.horizon}</span>
+                    <span className="flex flex-col gap-1.5">
+                      <span className="font-mono text-xs font-bold text-[#102312]">{skill.score.toFixed(1)} / 10</span>
+                      <span className="block h-2.5 overflow-hidden rounded-full" style={{ backgroundColor: "rgba(60,199,79,0.22)" }}>
+                        <span
+                          className="block h-full rounded-full"
+                          style={{ width: `${skill.score * 10}%`, backgroundColor: "#3cc74f" }}
+                        />
+                      </span>
+                    </span>
+                    <span className="text-sm leading-6 text-[#5a705d]">{skill.help}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </section>

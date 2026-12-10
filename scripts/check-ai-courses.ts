@@ -5,7 +5,7 @@ async function main() {
   const problems: string[] = [];
 
   for (const course of courses) {
-    if (!/ai|model|prompt|agent/i.test(`${course.name} ${course.description}`)) {
+    if (!/ai|model|prompt|agent|system|verif|security|domain|communication|trade|skill/i.test(`${course.name} ${course.description}`)) {
       problems.push(`off-topic ${course.slug}`);
     }
 

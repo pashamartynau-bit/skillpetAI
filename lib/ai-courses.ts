@@ -719,4 +719,627 @@ export const AI_COURSE_SOURCES: StrapiCourse[] = [
       ),
     ],
   }),
+  course(6, {
+    accessType: "free",
+    banner: "/characters/Milo_1.png",
+    difficultyLevel: "Beginner",
+    estimatedMinutes: 18,
+    name: "Systems Thinking & Architecture",
+    shortDescription:
+      "See how pieces fit together when AI generates parts fast, and draw a boundary before you accept the pieces.",
+    slug: "systems-thinking-architecture",
+    chapters: [
+      chapter(
+        "systems-thinking-architecture",
+        1,
+        "name-the-pieces",
+        "Name the pieces",
+        "A system is parts plus the way they depend on each other.",
+        "🧩",
+        [
+          theory(
+            "Parts are not the system",
+            "AI can draft a function, a screen, or a paragraph in seconds. The skill that stays useful is naming the parts and the handoff between them. A login screen, a database, and a receipt email are three parts. The system is the promise that a person who pays can sign in and get the receipt.",
+          ),
+          multipleChoice(
+            "Which one is the system?",
+            "A model writes four separate files for a checkout flow. What is the system?",
+            [
+              { id: "files", isCorrect: false, text: "The four files, counted one by one" },
+              { id: "promise", isCorrect: true, text: "The path a payment takes from button to receipt" },
+              { id: "model", isCorrect: false, text: "The model that wrote the files" },
+            ],
+            "Yes. The system is the path and the promise, not the pile of files.",
+            "Files are parts. The system is how a payment becomes a receipt.",
+          ),
+        ],
+      ),
+      chapter(
+        "systems-thinking-architecture",
+        2,
+        "draw-the-boundary",
+        "Draw the boundary",
+        "Decide what is inside the product and what is someone else's job.",
+        "🖊️",
+        [
+          theory(
+            "A boundary is a decision",
+            "Architecture is choosing a boundary. Inside the boundary you own the behavior. Outside it, you call a service and check the result. If a generated design has no boundary, every new feature can reach into every other feature.",
+          ),
+          trueFalse(
+            "Boundaries",
+            "A clear boundary means one file is allowed to change every other file.",
+            false,
+            "Right. A boundary limits what each part is allowed to touch.",
+            "A boundary restricts the touch points. It does not invite every file to edit every other file.",
+          ),
+        ],
+      ),
+      chapter(
+        "systems-thinking-architecture",
+        3,
+        "check-the-fit",
+        "Check the fit",
+        "Generated parts still have to fit the promise you named.",
+        "🔍",
+        [
+          theory(
+            "Fit before polish",
+            "Before you polish a generated part, ask whether it still serves the promise. A beautiful receipt that never sends, or a login that skips the payment check, is a part that does not fit. Write the promise in one sentence and reject parts that break it.",
+          ),
+          yesNo(
+            "Does speed replace the check?",
+            "If AI produced the part quickly, can you skip checking how it fits the rest?",
+            false,
+            "Correct. Speed makes the fit check more important, not less.",
+            "Fast parts still have to fit the promise of the system.",
+          ),
+        ],
+      ),
+    ],
+  }),
+  course(7, {
+    accessType: "free",
+    banner: "/characters/Hedge.png",
+    difficultyLevel: "Beginner",
+    estimatedMinutes: 18,
+    name: "Verification, Testing & Security",
+    shortDescription:
+      "Catch bugs, bias, and security flaws in AI-written work before a user hits them.",
+    slug: "verification-testing-security",
+    chapters: [
+      chapter(
+        "verification-testing-security",
+        1,
+        "what-to-check",
+        "What to check",
+        "A fluent result still needs a check you chose on purpose.",
+        "✅",
+        [
+          theory(
+            "Name the failure you care about",
+            "Verification starts with the failure you refuse to ship. For an answer, that might be a made-up source. For code, a crash on empty input. For a decision, a group of people the rule treats unfairly. Write that failure down before you ask a model for the work.",
+          ),
+          multipleChoice(
+            "Pick a real check",
+            "Which check matches the failure \"the code crashes when the list is empty\"?",
+            [
+              { id: "pretty", isCorrect: false, text: "Ask the model if the code looks professional" },
+              { id: "empty", isCorrect: true, text: "Run the code with an empty list and read the result" },
+              { id: "longer", isCorrect: false, text: "Ask for a longer explanation of the code" },
+            ],
+            "Yes. Run the case you are afraid of.",
+            "Looking fluent is not the same as surviving an empty list.",
+          ),
+        ],
+      ),
+      chapter(
+        "verification-testing-security",
+        2,
+        "tests-that-catch-the-miss",
+        "Tests that catch the miss",
+        "A test is a small story about a case that must keep working.",
+        "🧪",
+        [
+          theory(
+            "One case, one expected result",
+            "A useful test names an input and the result you expect. \"Empty cart shows a total of zero\" is a test. \"The code should be good\" is not. When AI writes the implementation, keep the test in your own words so the model is not grading its own homework.",
+          ),
+          fillIn(
+            "Finish the test",
+            "A test names an input and the ____ you expect.",
+            [
+              { id: "result", isCorrect: true, text: "result" },
+              { id: "author", isCorrect: false, text: "author" },
+              { id: "font", isCorrect: false, text: "font" },
+            ],
+            "The expected result is what makes it a test.",
+            "The missing word is the result you expect, not the author or the font.",
+          ),
+        ],
+      ),
+      chapter(
+        "verification-testing-security",
+        3,
+        "security-before-users",
+        "Security before users",
+        "Secrets, permissions, and untrusted input need a check of their own.",
+        "🔒",
+        [
+          theory(
+            "Three questions",
+            "Before users arrive, ask three questions. Where could a secret leak into a prompt, a log, or a reply? Who is allowed to take this action? What happens if the input is hostile rather than helpful? A generated feature that skips those questions is not finished.",
+          ),
+          trueFalse(
+            "Untrusted input",
+            "Input that comes from a user can be treated as safe because the model wrote the handler.",
+            false,
+            "Right. Who wrote the handler does not make the input safe.",
+            "User input stays untrusted. The author of the code does not change that.",
+          ),
+        ],
+      ),
+    ],
+  }),
+  course(8, {
+    accessType: "freemium",
+    banner: "/characters/Kumo_1.png",
+    difficultyLevel: "Intermediate",
+    estimatedMinutes: 24,
+    name: "AI Agent & Workflow Design",
+    shortDescription:
+      "Turn repetitive multi-step work into a pipeline with a stop, a check, and a person who owns the result.",
+    slug: "ai-agent-workflow-design",
+    chapters: [
+      chapter(
+        "ai-agent-workflow-design",
+        1,
+        "one-job-per-step",
+        "One job per step",
+        "A reliable workflow gives each step a single job.",
+        "🔁",
+        [
+          theory(
+            "Small steps fail in smaller ways",
+            "An agent that \"handles the whole customer\" is hard to trust. A workflow that reads the request, drafts a reply, and waits for approval is easier to repair. Give each step one input, one job, and one output you can look at.",
+          ),
+          matching(
+            "Match the step",
+            "Match each step with the job it should own.",
+            [
+              { id: "read", left: "Read the request", right: "Collect the facts the next step needs" },
+              { id: "draft", left: "Draft the reply", right: "Write a proposed answer and nothing else" },
+              { id: "approve", left: "Approval", right: "A person accepts or sends it back" },
+            ],
+            "Each step has one job, so a miss is easy to find.",
+            "Keep reading, drafting, and approval as separate jobs.",
+          ),
+        ],
+      ),
+      chapter(
+        "ai-agent-workflow-design",
+        2,
+        "handoffs-and-stops",
+        "Handoffs and stops",
+        "A pipeline needs a place where a person can halt it.",
+        "🛑",
+        [
+          theory(
+            "A stop is part of the design",
+            "Automation is not the absence of a person. It is a path with a stop where the cost of a mistake is high: sending money, emailing a customer, or changing a shared record. The stop shows the draft and the reason, and it waits.",
+          ),
+          yesNo(
+            "Should every step auto-send?",
+            "Should a workflow send a customer email with no stop if the message could be wrong?",
+            false,
+            "Correct. A customer message needs a stop when a wrong send is costly.",
+            "Costly or public actions need a stop, even when the draft looks finished.",
+          ),
+        ],
+      ),
+      chapter(
+        "ai-agent-workflow-design",
+        3,
+        "when-the-pipeline-fails",
+        "When the pipeline fails",
+        "Write down what the workflow does when a step cannot finish.",
+        "🛠️",
+        [
+          theory(
+            "Failure is a path too",
+            "A step will eventually get bad input, a timeout, or a low-confidence draft. Decide the failure path in advance: retry once, ask a person, or stop and keep the record. A workflow with no failure path looks fine until the first real miss.",
+          ),
+          multipleChoice(
+            "Choose the failure path",
+            "The draft step times out. What belongs in the design?",
+            [
+              { id: "ignore", isCorrect: false, text: "Send the last successful email to the new customer" },
+              { id: "stop", isCorrect: true, text: "Stop, keep the record, and ask a person" },
+              { id: "invent", isCorrect: false, text: "Invent a reply so the pipeline stays green" },
+            ],
+            "Yes. A timeout should stop and hand the record to a person.",
+            "Do not invent a reply or reuse an old email to hide the timeout.",
+          ),
+        ],
+      ),
+      chapter(
+        "ai-agent-workflow-design",
+        4,
+        "measure-the-pipeline",
+        "Measure the pipeline",
+        "A workflow earns trust when you can see how often it finishes the real job.",
+        "📏",
+        [
+          theory(
+            "Count finished jobs",
+            "A green dashboard can mean the steps ran, not that the customer got the right result. Pick one outcome you can count, such as drafts a person accepted without a rewrite. Review that count on a schedule and change the step that fails most often.",
+          ),
+          trueFalse(
+            "What the number should mean",
+            "A workflow is doing its job when every step reports success, even if people rewrite every draft.",
+            false,
+            "Right. Success is the outcome people keep, not a row of green steps.",
+            "If people rewrite every draft, the pipeline is not finished. Count the drafts they accept.",
+          ),
+        ],
+      ),
+    ],
+  }),
+  course(9, {
+    accessType: "freemium",
+    banner: "/characters/Rexi_1.png",
+    difficultyLevel: "Intermediate",
+    estimatedMinutes: 22,
+    name: "Domain Expertise & Problem Framing",
+    shortDescription:
+      "Know the right problem to solve in a field, then frame it so an AI tool can help without taking over the judgment.",
+    slug: "domain-expertise-problem-framing",
+    chapters: [
+      chapter(
+        "domain-expertise-problem-framing",
+        1,
+        "the-problem-in-one-sentence",
+        "The problem in one sentence",
+        "A vague request produces a vague answer, even from a strong model.",
+        "🎯",
+        [
+          theory(
+            "Frame before you prompt",
+            "Domain skill shows up as a sentence a colleague would recognize. \"Reduce missed medication doses for night-shift nurses\" is a problem. \"Do something with AI in the hospital\" is a theme. The sentence names who is affected, what is going wrong, and what better would look like.",
+          ),
+          multipleChoice(
+            "Which sentence is a frame?",
+            "Which request is framed tightly enough to start work?",
+            [
+              { id: "theme", isCorrect: false, text: "Use AI somewhere in the clinic" },
+              { id: "frame", isCorrect: true, text: "Cut missed night-shift medication doses without adding charting time" },
+              { id: "tool", isCorrect: false, text: "Pick the newest model and try it" },
+            ],
+            "Yes. It names the miss and the constraint.",
+            "A theme or a new model is not yet a problem someone can solve.",
+          ),
+        ],
+      ),
+      chapter(
+        "domain-expertise-problem-framing",
+        2,
+        "what-the-field-knows",
+        "What the field already knows",
+        "Bring the field's rules with you. Do not ask the model to invent them.",
+        "📘",
+        [
+          theory(
+            "Your knowledge is the input",
+            "A model does not replace the dosage rule, the building code, or the contract clause. People who know the field supply those constraints and notice when a draft violates them. That is the part worth practicing: state the rule, then ask for help inside it.",
+          ),
+          trueFalse(
+            "Field rules",
+            "If a model sounds confident, its answer overrides the field's existing rule.",
+            false,
+            "Right. Confidence does not replace a rule the field already uses.",
+            "The field's rule stays in force. The model can draft inside it, not over it.",
+          ),
+        ],
+      ),
+      chapter(
+        "domain-expertise-problem-framing",
+        3,
+        "frame-it-for-a-model",
+        "Frame it so a model can help",
+        "Hand the model the frame, the constraint, and the artifact you want back.",
+        "🗂️",
+        [
+          theory(
+            "Three lines",
+            "A useful handoff has three lines. The problem in one sentence. The constraint the field will not break. The artifact you want, such as a checklist, a draft note, or a list of risks. You still judge the artifact. The model did not take the job.",
+          ),
+          fillIn(
+            "Name your job",
+            "After the model drafts the artifact, you still ____ it.",
+            [
+              { id: "judge", isCorrect: true, text: "judge" },
+              { id: "skip", isCorrect: false, text: "skip" },
+              { id: "hide", isCorrect: false, text: "hide" },
+            ],
+            "Judgment stays with the person who knows the field.",
+            "You judge the draft. Skipping or hiding it gives the judgment away.",
+          ),
+        ],
+      ),
+      chapter(
+        "domain-expertise-problem-framing",
+        4,
+        "keep-a-field-example",
+        "Keep a field example",
+        "A frame stays sharp when you test it on a case your field already decided.",
+        "📚",
+        [
+          theory(
+            "Use a known case",
+            "Before you trust a frame on a new problem, run it on a case where the field already knows the answer. If the draft misses that answer, the frame is missing a constraint. Add the constraint, then try the new problem.",
+          ),
+          multipleChoice(
+            "Pick the test",
+            "You framed a question for a model in your field. What should you compare the draft against first?",
+            [
+              { id: "known", isCorrect: true, text: "A case your field has already decided" },
+              { id: "longer", isCorrect: false, text: "A longer draft of the same answer" },
+              { id: "style", isCorrect: false, text: "Whether the sentences sound expert" },
+            ],
+            "Yes. A known case shows whether the frame kept the field's rule.",
+            "Length and tone do not tell you the frame is right.",
+          ),
+        ],
+      ),
+    ],
+  }),
+  course(10, {
+    accessType: "freemium",
+    banner: "/characters/Uni.png",
+    difficultyLevel: "Intermediate",
+    estimatedMinutes: 20,
+    name: "Communication, Trust & Leadership",
+    shortDescription:
+      "Align people, name the trade-off, and own the outcome when AI is part of the work.",
+    slug: "communication-trust-leadership",
+    chapters: [
+      chapter(
+        "communication-trust-leadership",
+        1,
+        "say-the-tradeoff",
+        "Say the trade-off",
+        "People can align when the trade-off is spoken out loud.",
+        "🗣️",
+        [
+          theory(
+            "Name both sides",
+            "A leader's useful sentence has two sides. \"We can ship the draft today if a person reviews every customer email\" is a trade-off. \"AI will handle it\" hides who is responsible and what was given up. Say the speed, the risk, and the owner in the same breath.",
+          ),
+          multipleChoice(
+            "Which sentence aligns a team?",
+            "Which update makes the trade-off visible?",
+            [
+              { id: "magic", isCorrect: false, text: "AI will handle customer email from now on" },
+              { id: "trade", isCorrect: true, text: "We send drafts today, and Sam reviews each one before it goes out" },
+              { id: "later", isCorrect: false, text: "We will figure the risks out after launch" },
+            ],
+            "Yes. The speed, the review, and the owner are all in the sentence.",
+            "Hiding the review or postponing the risk leaves the team unaligned.",
+          ),
+        ],
+      ),
+      chapter(
+        "communication-trust-leadership",
+        2,
+        "trust-you-can-inspect",
+        "Trust you can inspect",
+        "Trust grows when other people can see the check, not just the claim.",
+        "👁️",
+        [
+          theory(
+            "Show the check",
+            "Saying \"trust me, the model is good\" asks for faith. Showing the test, the source, or the approval step asks for inspection. People adopt a workflow they can examine. They stall on one they are told to believe.",
+          ),
+          yesNo(
+            "Is a claim enough?",
+            "Is \"the model is accurate\" enough trust for a decision that affects other people?",
+            false,
+            "Correct. They need a check they can inspect.",
+            "A claim about accuracy is not a check someone else can review.",
+          ),
+        ],
+      ),
+      chapter(
+        "communication-trust-leadership",
+        3,
+        "own-the-outcome",
+        "Own the outcome",
+        "The person who ships the work owns the result, including the parts a model drafted.",
+        "🤝",
+        [
+          theory(
+            "Ownership does not move to the tool",
+            "If a customer is misled or a system fails, the owner is the person or team who chose to ship. The model can be a reason you look for a bug. It is not the name on the outcome. Write that owner next to the workflow so it is not a surprise later.",
+          ),
+          trueFalse(
+            "Who owns a bad send?",
+            "A wrong customer email is the model's outcome if the model wrote the draft.",
+            false,
+            "Right. The person who approved the send owns the outcome.",
+            "Drafting is not ownership. The person who let it go out owns it.",
+          ),
+        ],
+      ),
+      chapter(
+        "communication-trust-leadership",
+        4,
+        "name-the-decision",
+        "Name the decision",
+        "A group moves when someone states the choice, the trade-off, and who decides.",
+        "🗣️",
+        [
+          theory(
+            "Close the loop",
+            "After people see the options, write the decision in one sentence: what you will do, what you are giving up, and who can change it. An AI draft can list the options. It cannot sit in the meeting and carry the choice.",
+          ),
+          yesNo(
+            "Is a list a decision?",
+            "If a model lists three options and the team never picks one, has the group decided?",
+            false,
+            "Correct. A list of options is not a decision until someone names the choice.",
+            "The decision is the choice a person owns, not the list a model produced.",
+          ),
+        ],
+      ),
+    ],
+  }),
+  course(11, {
+    accessType: "freemium",
+    banner: "/characters/Rexi.png",
+    difficultyLevel: "Beginner",
+    estimatedMinutes: 20,
+    name: "Hands-On & Trade Skills",
+    shortDescription:
+      "Use AI as a helper for real-world work that software cannot see, touch, or finish for you.",
+    slug: "hands-on-trade-skills",
+    chapters: [
+      chapter(
+        "hands-on-trade-skills",
+        1,
+        "work-software-cannot-see",
+        "Work software cannot see",
+        "A messy site, a body, or a machine still has to be met in person.",
+        "🛠️",
+        [
+          theory(
+            "The world is not a prompt",
+            "A leak, a loose wire, a patient, or a kitchen line changes while you work. A model can list common causes. It cannot feel the pipe, see the rust, or hear the motor. The skill in demand is the judgment you only get by being there.",
+          ),
+          multipleChoice(
+            "What stays human?",
+            "A model lists causes for a leaking sink. What still has to happen on site?",
+            [
+              { id: "list", isCorrect: false, text: "Trust the first cause on the list and leave" },
+              { id: "look", isCorrect: true, text: "Look, test, and repair the cause that is actually there" },
+              { id: "photo", isCorrect: false, text: "Ask the model to tighten the fitting remotely" },
+            ],
+            "Yes. The site has to be inspected and repaired in person.",
+            "A list of causes is not the repair, and a model cannot tighten the fitting.",
+          ),
+        ],
+      ),
+      chapter(
+        "hands-on-trade-skills",
+        2,
+        "ai-as-a-helper",
+        "AI as a helper, not a substitute",
+        "Use the model for prep and notes. Keep the hands-on call.",
+        "📝",
+        [
+          theory(
+            "Prep, not replacement",
+            "Good use is narrow. Ask for a checklist before a job, a plain-language explanation of a code clause, or a tidy note after you already made the call. Bad use is letting the checklist overrule what you see. The helper prepares you. It does not take the tool out of your hand.",
+          ),
+          trueFalse(
+            "Checklists and the site",
+            "A checklist from a model outranks what you observe on the job.",
+            false,
+            "Right. What you observe on the job decides the next action.",
+            "The checklist is prep. The site is the evidence.",
+          ),
+        ],
+      ),
+      chapter(
+        "hands-on-trade-skills",
+        3,
+        "practice-in-the-real-setting",
+        "Practice in the real setting",
+        "The skill grows where the work is unpredictable.",
+        "🏗️",
+        [
+          theory(
+            "Practice where it varies",
+            "Reps in a clean simulation help you start. The demand is for people who have practiced when the materials, the weather, the patient, or the customer did something the manual did not list. After the job, write one surprise and what you did. That note is the lesson.",
+          ),
+          fillIn(
+            "Keep the lesson",
+            "After a surprise on the job, write what happened and what you ____.",
+            [
+              { id: "did", isCorrect: true, text: "did" },
+              { id: "hoped", isCorrect: false, text: "hoped" },
+              { id: "skipped", isCorrect: false, text: "skipped" },
+            ],
+            "The lesson is the action you actually took.",
+            "Record what you did, not what you hoped or skipped.",
+          ),
+        ],
+      ),
+      chapter(
+        "hands-on-trade-skills",
+        4,
+        "safety-stays-with-you",
+        "Safety stays with you",
+        "A suggestion from a model does not replace the check you make with your hands.",
+        "🧤",
+        [
+          theory(
+            "Look before you act",
+            "A manual, a photo, or a chat reply can suggest the next step. On a site, in a clinic, or at a machine, you still look at the real thing: the lockout, the measurement, the patient's response. If the suggestion and the scene disagree, the scene wins.",
+          ),
+          trueFalse(
+            "Who checks the scene?",
+            "A detailed reply is enough reason to skip the in-person safety check.",
+            false,
+            "Right. The person on site still does the check.",
+            "A reply can suggest a step. It cannot see the scene, so the safety check stays with you.",
+          ),
+        ],
+      ),
+    ],
+  }),
 ];
+
+export const FUTURE_SKILL_PATH = [
+  {
+    name: "Systems Thinking & Architecture",
+    href: "/courses/systems-thinking-architecture",
+    horizon: "5–15 yrs",
+    score: 9.5,
+    help: "Seeing how pieces fit together when AI generates parts fast",
+  },
+  {
+    name: "Verification, Testing & Security",
+    href: "/courses/verification-testing-security",
+    horizon: "5–15 yrs",
+    score: 9.5,
+    help: "Catching bugs, bias, and security flaws before users hit them",
+  },
+  {
+    name: "AI Agent & Workflow Design",
+    href: "/courses/ai-agent-workflow-design",
+    horizon: "5–10 yrs",
+    score: 9,
+    help: "Turning repetitive multi-step work into reliable automated pipelines",
+  },
+  {
+    name: "Domain Expertise & Problem Framing",
+    href: "/courses/domain-expertise-problem-framing",
+    horizon: "5–15 yrs",
+    score: 9,
+    help: "Knowing the right problem to solve in a specific industry",
+  },
+  {
+    name: "Communication, Trust & Leadership",
+    href: "/courses/communication-trust-leadership",
+    horizon: "5–15 yrs",
+    score: 8.5,
+    help: "Aligning people, negotiating trade-offs, and owning outcomes",
+  },
+  {
+    name: "Hands-On & Trade Skills",
+    href: "/courses/hands-on-trade-skills",
+    horizon: "5–15 yrs",
+    score: 8.5,
+    help: "Unpredictable real-world work resists pure software automation",
+  },
+] as const;
