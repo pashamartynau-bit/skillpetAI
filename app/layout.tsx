@@ -34,9 +34,9 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/icons/favicon-150.png",
-        width: 150,
-        height: 150,
+        url: "/icons/icon-512.png",
+        width: 512,
+        height: 512,
         alt: "Omni AI",
       },
     ],
@@ -46,7 +46,7 @@ export const metadata: Metadata = {
     title: "Omni AI",
     description:
       "Learn how AI works with short courses on models, prompting, agents, and checking answers.",
-    images: ["/icons/favicon-150.png"],
+    images: ["/icons/icon-512.png"],
   },
   icons: {
     icon: [

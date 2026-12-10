@@ -247,9 +247,14 @@ export function LandingScreen() {
           
           {/* Logo */}
           <Link href="/" className="flex items-center gap-3 group">
-            <div className="relative h-9 w-9 bg-[#3cc74f] rounded-xl flex items-center justify-center text-white shadow-[0_4px_12px_rgba(60,199,79,0.3)] transition-transform duration-300 group-hover:scale-105">
-              <Sparkles className="h-5 w-5" />
-            </div>
+            <Image
+              src="/logo.png"
+              alt=""
+              width={36}
+              height={36}
+              priority
+              className="h-9 w-9 rounded-xl object-cover shadow-[0_4px_12px_rgba(60,199,79,0.3)] transition-transform duration-300 group-hover:scale-105"
+            />
             <span className="font-heading text-lg font-bold tracking-tight text-[#102312]">
               Omni <span className="text-[#3cc74f]">AI</span>
             </span>
