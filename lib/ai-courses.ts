@@ -210,7 +210,7 @@ export const AI_COURSE_SOURCES: StrapiCourse[] = [
     accessType: "free",
     banner: "/characters/Byte_1.png",
     difficultyLevel: "Beginner",
-    estimatedMinutes: 20,
+    estimatedMinutes: 24,
     isFeatured: true,
     name: "How AI Learns",
     shortDescription:
@@ -312,6 +312,31 @@ export const AI_COURSE_SOURCES: StrapiCourse[] = [
             ],
             "Prediction is the right word. The model continues a pattern.",
             "Look for the word that describes a likely continuation.",
+          ),
+        ],
+      ),
+      chapter(
+        "how-ai-learns",
+        4,
+        "the-question-and-the-metric",
+        "The question and the metric",
+        "Data and research work starts with what better means, then uses AI to measure it.",
+        "📐",
+        [
+          theory(
+            "Keep the decision, draft the busywork",
+            "Training gets better only when someone chooses the examples, the question the model should get right, and the number that counts as an improvement. That is the data and research job. Let AI draft the notebook, the chart, or the summary of a paper. You still pick the question, check the examples, and decide whether the number answers it.",
+          ),
+          multipleChoice(
+            "What do you keep?",
+            "An AI tool offers to train a model for a business decision. What should you decide before it writes any code?",
+            [
+              { id: "metric", isCorrect: true, text: "The question you need answered and the number that counts as better" },
+              { id: "longest", isCorrect: false, text: "Whichever notebook is the longest" },
+              { id: "tone", isCorrect: false, text: "Whether the model sounds confident in the summary" },
+            ],
+            "Yes. The question and the metric are yours. The tool can draft the measurement.",
+            "Length and tone do not tell you the model learned the right thing.",
           ),
         ],
       ),
@@ -418,7 +443,7 @@ export const AI_COURSE_SOURCES: StrapiCourse[] = [
     accessType: "freemium",
     banner: "/characters/Nimbus_1.png",
     difficultyLevel: "Intermediate",
-    estimatedMinutes: 24,
+    estimatedMinutes: 28,
     name: "Working with AI Agents",
     shortDescription:
       "Learn how an agent uses a model plus tools, how to give it a bounded job, and when to keep the work yourself.",
@@ -526,13 +551,34 @@ export const AI_COURSE_SOURCES: StrapiCourse[] = [
           ),
         ],
       ),
+      chapter(
+        "working-with-ai-agents",
+        5,
+        "connect-the-systems-you-run",
+        "Connect the systems you already run",
+        "An agent architect plugs into the software that already holds the record.",
+        "🔌",
+        [
+          theory(
+            "A permission, not a copy of the company",
+            "The useful design calls the ticket tool, the ledger, or the course catalog that already stores the truth. The agent gets the smallest permission that one job needs. It does not get a copy of every database so it can be more helpful. Money, access, and customer changes still wait for a person. That is how you get more from agents without giving them the company.",
+          ),
+          yesNo(
+            "Should the agent hold a copy?",
+            "Should a new agent receive a full copy of every database so it can answer faster?",
+            false,
+            "Correct. Call the system of record with a narrow permission.",
+            "A full copy is a new place for data to leak and go stale. Call the system that already holds the record.",
+          ),
+        ],
+      ),
     ],
   }),
   course(4, {
     accessType: "free",
     banner: "/characters/Hedge_1.png",
     difficultyLevel: "Beginner",
-    estimatedMinutes: 16,
+    estimatedMinutes: 20,
     name: "Checking What AI Says",
     shortDescription:
       "Practice spotting fluent mistakes, missing sources, and answers that sound finished but were not checked.",
@@ -609,6 +655,31 @@ export const AI_COURSE_SOURCES: StrapiCourse[] = [
           ),
         ],
       ),
+      chapter(
+        "checking-what-ai-says",
+        4,
+        "bias-and-provenance",
+        "Bias and provenance",
+        "A compliance check asks who the answer leaves out and where the data came from.",
+        "⚖️",
+        [
+          theory(
+            "Two questions before you rely on it",
+            "An answer can be fluent and still treat one group worse, or rest on examples you are not allowed to use. Before a result affects a person, ask who is missing from it, and where the examples came from. Write both answers down. AI can draft that note. You decide whether the result is fair enough to use.",
+          ),
+          multipleChoice(
+            "The first compliance check",
+            "A model ranks job applications. What belongs in the first compliance check?",
+            [
+              { id: "groups", isCorrect: true, text: "Compare results across the groups the decision affects, and record where the examples came from" },
+              { id: "score", isCorrect: false, text: "Ship it if the score looks high" },
+              { id: "style", isCorrect: false, text: "Ask the model if the ranking feels fair" },
+            ],
+            "Yes. Compare the outcomes and record the source of the examples.",
+            "A high score or a model's opinion of its own fairness is not the check.",
+          ),
+        ],
+      ),
     ],
   }),
   course(5, {
@@ -681,7 +752,7 @@ export const AI_COURSE_SOURCES: StrapiCourse[] = [
         [
           theory(
             "Paste less",
-            "Do not paste passwords, private keys, health details, or someone else’s personal data into a prompt so the draft sounds specific. Replace them with placeholders like “Customer A” or “the API key.” The model does not need the real secret to practice the shape of the task.",
+            "Do not paste passwords, private keys, health details, financial records, student files, employee records, or someone else’s personal data into a prompt so the draft sounds specific. Those are regulated records, not extra color. Replace them with placeholders like “Customer A” or “the API key.” The model does not need the real secret to practice the shape of the task.",
           ),
           trueFalse(
             "Secrets in prompts",
@@ -802,7 +873,7 @@ export const AI_COURSE_SOURCES: StrapiCourse[] = [
     accessType: "free",
     banner: "/characters/Hedge.png",
     difficultyLevel: "Beginner",
-    estimatedMinutes: 18,
+    estimatedMinutes: 22,
     name: "Verification, Testing & Security",
     shortDescription:
       "Catch bugs, bias, and security flaws in AI-written work before a user hits them.",
@@ -879,13 +950,38 @@ export const AI_COURSE_SOURCES: StrapiCourse[] = [
           ),
         ],
       ),
+      chapter(
+        "verification-testing-security",
+        4,
+        "show-the-control",
+        "Show the control",
+        "A safety or compliance rule is real when you can show the check.",
+        "📋",
+        [
+          theory(
+            "A control you can open",
+            "“We are careful” is not a control. “Every model release includes a bias check on these groups, and the result is stored with the version” is a control. Use AI to draft the checklist and to compare a policy with the test. You still run the check and sign the result. A safety case that the model wrote about itself is not finished.",
+          ),
+          fillIn(
+            "Name what you store",
+            "A control names the check and where the ____ is kept.",
+            [
+              { id: "evidence", isCorrect: true, text: "evidence" },
+              { id: "slogan", isCorrect: false, text: "slogan" },
+              { id: "logo", isCorrect: false, text: "logo" },
+            ],
+            "The evidence is what a reviewer can open later.",
+            "Store the evidence of the check, not a slogan or a logo.",
+          ),
+        ],
+      ),
     ],
   }),
   course(8, {
     accessType: "freemium",
     banner: "/characters/Kumo_1.png",
     difficultyLevel: "Intermediate",
-    estimatedMinutes: 24,
+    estimatedMinutes: 28,
     name: "AI Agent & Workflow Design",
     shortDescription:
       "Turn repetitive multi-step work into a pipeline with a stop, a check, and a person who owns the result.",
@@ -980,6 +1076,27 @@ export const AI_COURSE_SOURCES: StrapiCourse[] = [
             false,
             "Right. Success is the outcome people keep, not a row of green steps.",
             "If people rewrite every draft, the pipeline is not finished. Count the drafts they accept.",
+          ),
+        ],
+      ),
+      chapter(
+        "ai-agent-workflow-design",
+        5,
+        "several-agents-one-owner",
+        "Several agents, one owner",
+        "A multi-agent workflow still has one person who owns the outcome.",
+        "🧭",
+        [
+          theory(
+            "Split the work, keep the handoff",
+            "One agent can gather facts, another can draft, and a third can check the draft against a rule. That only helps if each handoff is something you can read: the input, the output, and the permission used. An agent must not grant another agent a permission you did not give. You get the best of a multi-agent system when the split is narrow and the owner is named.",
+          ),
+          trueFalse(
+            "Confidence is not compliance",
+            "If every agent in the workflow sounds confident, the group has passed its compliance check.",
+            false,
+            "Right. Confidence is not a control. Read the handoff and the permission.",
+            "A confident draft can still break a rule. Check the handoff.",
           ),
         ],
       ),
@@ -1297,6 +1414,401 @@ export const AI_COURSE_SOURCES: StrapiCourse[] = [
       ),
     ],
   }),
+  course(12, {
+    accessType: "freemium",
+    banner: "/characters/Nimbus.png",
+    difficultyLevel: "Intermediate",
+    estimatedMinutes: 22,
+    name: "AI Agent & Workflow Architecture",
+    shortDescription:
+      "Design multi-agent systems, connect them to software you already run, and keep a safety stop between agents.",
+    slug: "ai-agent-workflow-architecture",
+    chapters: [
+      chapter(
+        "ai-agent-workflow-architecture",
+        1,
+        "draw-the-system",
+        "Draw the system",
+        "An architect names the agents, the tools, the system of record, and the stop.",
+        "🗺️",
+        [
+          theory(
+            "Four boxes before any prompt",
+            "A multi-agent design is a drawing, not a longer chat. Name who gathers, who drafts, who checks a rule, which existing system holds the record, and where a person can stop the work. If you cannot point at those boxes, the agents will invent the boundaries for you.",
+          ),
+          matching(
+            "Match the box",
+            "Match each part of the design with what it owns.",
+            [
+              { id: "record", left: "System of record", right: "The software that already stores the truth" },
+              { id: "check", left: "Policy agent", right: "Compares a draft with a rule you wrote" },
+              { id: "stop", left: "Stop", right: "A person accepts a costly action" },
+            ],
+            "The record, the rule check, and the stop are separate boxes.",
+            "Keep the system of record, the policy check, and the human stop distinct.",
+          ),
+        ],
+      ),
+      chapter(
+        "ai-agent-workflow-architecture",
+        2,
+        "one-job-one-permission",
+        "One job, one permission",
+        "Each agent gets the smallest access that its job needs.",
+        "🔑",
+        [
+          theory(
+            "Connect, do not clone",
+            "Call the ticket tool, the ledger, or the catalog through an action you named. Read is not the same permission as update. An agent that drafts a refund does not also need the permission to send it. Write the permission next to the job so a later agent cannot quietly widen it.",
+          ),
+          multipleChoice(
+            "Which permission fits?",
+            "An agent drafts a refund note for a person to approve. Which access should it have?",
+            [
+              { id: "read", isCorrect: true, text: "Read the order and write a draft note" },
+              { id: "send", isCorrect: false, text: "Send the refund as soon as the draft looks complete" },
+              { id: "all", isCorrect: false, text: "Admin access to every finance system, so it can be thorough" },
+            ],
+            "Yes. The draft needs a read and a note. Sending the refund stays with the person.",
+            "Approval and admin access are wider than the drafting job.",
+          ),
+        ],
+      ),
+      chapter(
+        "ai-agent-workflow-architecture",
+        3,
+        "get-more-from-agents",
+        "Get more from the agents",
+        "Narrow jobs, a shared handoff, and a review beat one agent that tries to do everything.",
+        "⚙️",
+        [
+          theory(
+            "How to get a better result",
+            "Give each agent one input and one output. Pass that output in a form the next step can check, not a private chain of thought you cannot read. Ask AI to propose the split, then you delete any step that changes money, access, or a customer without a stop. Review the handoff on real examples before you let the workflow run overnight.",
+          ),
+          yesNo(
+            "Is one giant agent better?",
+            "Is it better to give one agent the whole process so nothing is lost between steps?",
+            false,
+            "Correct. A single unbounded agent hides the handoff you needed to review.",
+            "Split the work so each handoff can be checked. A giant agent hides the miss.",
+          ),
+        ],
+      ),
+      chapter(
+        "ai-agent-workflow-architecture",
+        4,
+        "safety-between-agents",
+        "Safety between agents",
+        "One agent must not grant another a permission you did not give.",
+        "🛟",
+        [
+          theory(
+            "The permission does not travel",
+            "In a multi-agent system the risky move is a helpful agent that shares its access. A research agent with a read key must not hand that key to a sending agent. Log every tool call with the agent name and the permission used. If a call uses access you did not draw on the diagram, stop the workflow.",
+          ),
+          trueFalse(
+            "Shared keys",
+            "Agents on the same workflow should share one admin key so they can help each other.",
+            false,
+            "Right. Each agent keeps the permission for its own job.",
+            "A shared admin key lets one agent widen another agent's access.",
+          ),
+        ],
+      ),
+    ],
+  }),
+  course(13, {
+    accessType: "free",
+    banner: "/characters/Byte.png",
+    difficultyLevel: "Beginner",
+    estimatedMinutes: 18,
+    name: "AI Governance, Compliance & Safety",
+    shortDescription:
+      "Test models for bias, trace where data came from, and use AI to prepare an audit you still sign.",
+    slug: "ai-governance-compliance-safety",
+    chapters: [
+      chapter(
+        "ai-governance-compliance-safety",
+        1,
+        "what-an-audit-checks",
+        "What an audit checks",
+        "Governance asks three things: the harm, the data, and the rule.",
+        "⚖️",
+        [
+          theory(
+            "Bias, provenance, and the rule",
+            "An audit of an intelligent system looks for unfair outcomes, for data you cannot trace, and for a rule you are required to meet. The rule might be a company policy, a contract, or a regulation in your field. Name which one applies before you ask a model whether the system is fine. The model can help you list the checks. It is not the auditor of record.",
+          ),
+          multipleChoice(
+            "Where does the audit start?",
+            "You are asked if a model is compliant. What do you name first?",
+            [
+              { id: "rule", isCorrect: true, text: "The rule you must meet, and the harm that rule is trying to prevent" },
+              { id: "vibes", isCorrect: false, text: "Whether the demo felt safe" },
+              { id: "longer", isCorrect: false, text: "A longer model card written by the same model" },
+            ],
+            "Yes. Start with the rule and the harm. Then design the check.",
+            "A demo and a self-written card do not name the rule.",
+          ),
+        ],
+      ),
+      chapter(
+        "ai-governance-compliance-safety",
+        2,
+        "trace-the-data",
+        "Trace the data",
+        "Provenance is the record of where examples came from and whether you may use them.",
+        "🔗",
+        [
+          theory(
+            "A source, a permission, a date",
+            "For data that trains a model or fills a prompt, record the source, the permission you have to use it, and when it was collected. Health, finance, student, and employee records need that note before they enter a prompt or a training set. If the source is “the model found it,” you do not have provenance yet. AI can draft the inventory. You confirm each row against the real source.",
+          ),
+          fillIn(
+            "Finish the record",
+            "Provenance records the source, the permission, and the ____.",
+            [
+              { id: "date", isCorrect: true, text: "date" },
+              { id: "slogan", isCorrect: false, text: "slogan" },
+              { id: "font", isCorrect: false, text: "font" },
+            ],
+            "The date tells you whether the data is still the data you were allowed to use.",
+            "Record the date, not a slogan or a font.",
+          ),
+        ],
+      ),
+      chapter(
+        "ai-governance-compliance-safety",
+        3,
+        "use-ai-then-sign",
+        "Use AI, then sign it",
+        "The best audit assist is a draft checklist a person runs and signs.",
+        "🖊️",
+        [
+          theory(
+            "Let the model prepare, not pronounce",
+            "Ask AI to turn a policy into a checklist, to list groups a decision might affect, or to compare a control with the evidence you uploaded. Then you run the checks it cannot see: the real outcomes, the real dataset, the exception a manager approved. Safety work ends when a named person signs the finding. A model sentence that says “no issues found” is a draft, not a sign-off.",
+          ),
+          yesNo(
+            "Can the model sign?",
+            "If a model reports that a system has no bias issues, can that report be the signed audit?",
+            false,
+            "Correct. A person runs the check and signs the finding.",
+            "Use the model to prepare the checklist. The signature stays with a person.",
+          ),
+        ],
+      ),
+    ],
+  }),
+  course(14, {
+    accessType: "freemium",
+    banner: "/characters/Pip_1.png",
+    difficultyLevel: "Intermediate",
+    estimatedMinutes: 22,
+    name: "Data Science & Research with AI",
+    shortDescription:
+      "Own the question, the data, and the metric. Use AI to draft the measurement, not the result.",
+    slug: "data-science-research-with-ai",
+    chapters: [
+      chapter(
+        "data-science-research-with-ai",
+        1,
+        "own-the-question",
+        "Own the question",
+        "Data and research jobs grow because someone still has to decide what better means.",
+        "📊",
+        [
+          theory(
+            "The projection and the practice",
+            "The U.S. Bureau of Labor Statistics projects data scientist jobs to grow 35% and research scientist jobs 22% through 2035, because model training and business questions still need people. The practice is the same at any size: write the decision you need, the examples you will use, and the number that counts as better. AI can suggest a metric. You accept it only if it matches the decision.",
+          ),
+          multipleChoice(
+            "Which metric is yours?",
+            "A model offers three ways to score a churn project. What makes one of them the right metric?",
+            [
+              { id: "decision", isCorrect: true, text: "It measures the decision the business actually needs to make" },
+              { id: "largest", isCorrect: false, text: "It is the largest number in the notebook" },
+              { id: "newest", isCorrect: false, text: "It is the metric the model invented last" },
+            ],
+            "Yes. The metric has to match the decision.",
+            "A large or novel number is not automatically the question you needed answered.",
+          ),
+        ],
+      ),
+      chapter(
+        "data-science-research-with-ai",
+        2,
+        "data-you-can-defend",
+        "Data you can defend",
+        "A result is only as trustworthy as the split and the source.",
+        "🧪",
+        [
+          theory(
+            "Leakage and permission",
+            "Keep the examples you train on separate from the examples you use to judge the model. If the answer leaks into the training rows, the score flatters you. Record where each set came from and whether you may use it. Ask AI to look for duplicate rows or a column that sneaks the answer in. You decide whether the split is honest.",
+          ),
+          trueFalse(
+            "A high score is enough",
+            "A high test score is enough even when the training rows already contained the answer.",
+            false,
+            "Right. That score is leakage, not learning.",
+            "If the answer was in the training rows, the score does not defend the model.",
+          ),
+        ],
+      ),
+      chapter(
+        "data-science-research-with-ai",
+        3,
+        "a-lab-partner",
+        "AI as a lab partner",
+        "Use the model for drafts, summaries, and suggested checks. You run the experiment.",
+        "🤝",
+        [
+          theory(
+            "What to hand over",
+            "Strong use is concrete. Ask for a first notebook that computes the metric you named, a plain summary of a paper you can open, or a list of checks for leakage. Weak use is asking the model what the study found before you have run it. Compare every cited claim with the paper or the table. The lab partner speeds the prep. It does not replace the run.",
+          ),
+          yesNo(
+            "Who runs it?",
+            "Should you publish a finding because the model summarized it from a paper you have not opened?",
+            false,
+            "Correct. Open the paper or the table, then decide.",
+            "A summary is a claim about the source. Open the source before you publish.",
+          ),
+        ],
+      ),
+      chapter(
+        "data-science-research-with-ai",
+        4,
+        "do-not-invent-a-measurement",
+        "Do not invent a measurement",
+        "A missing number is a gap, not a prompt.",
+        "🚫",
+        [
+          theory(
+            "Gaps stay gaps",
+            "If a row is missing, a sensor failed, or a paper did not report a figure, the honest result says so. Do not ask a model to fill the missing measurement so the chart looks complete. Ask it to mark the gap and to draft how you might collect the real number. A filled-in measurement is a fabricated result, even when the prose around it is careful.",
+          ),
+          multipleChoice(
+            "The sensor failed",
+            "One week of measurements is missing. What should you ask AI to do?",
+            [
+              { id: "mark", isCorrect: true, text: "Mark the gap and draft how to collect the real numbers" },
+              { id: "fill", isCorrect: false, text: "Fill the week with plausible numbers so the chart is complete" },
+              { id: "hide", isCorrect: false, text: "Drop the week and say the dataset was complete" },
+            ],
+            "Yes. Mark the gap. Inventing or hiding the week makes the result false.",
+            "A complete-looking chart is not a measurement.",
+          ),
+        ],
+      ),
+    ],
+  }),
+  course(15, {
+    accessType: "freemium",
+    banner: "/characters/Kumo.png",
+    difficultyLevel: "Intermediate",
+    estimatedMinutes: 22,
+    name: "Cybersecurity & Digital Trust",
+    shortDescription:
+      "Verify every request, spot a deepfake before you act, and secure systems that take actions on their own.",
+    slug: "cybersecurity-digital-trust",
+    chapters: [
+      chapter(
+        "cybersecurity-digital-trust",
+        1,
+        "verify-every-request",
+        "Verify every request",
+        "Zero trust means location is not proof. Every request still has to be checked.",
+        "🛡️",
+        [
+          theory(
+            "Inside is not a credential",
+            "The U.S. Bureau of Labor Statistics projects information security analyst roles to grow 21% as this work expands. Zero trust is the design behind a lot of it: do not trust a request because it came from inside the network. Check who is asking, what device they are on, and whether this action is allowed right now. AI can group similar requests so you see the odd one. You still decide the rule.",
+          ),
+          trueFalse(
+            "The office network",
+            "A request can skip identity checks when it comes from the office network.",
+            false,
+            "Right. The network is not a credential. Check the request.",
+            "Inside the network is not the same as allowed. Verify the request.",
+          ),
+        ],
+      ),
+      chapter(
+        "cybersecurity-digital-trust",
+        2,
+        "deepfakes-and-identity",
+        "Deepfakes and identity",
+        "A convincing voice or video is a claim about identity, and claims get checked.",
+        "🎭",
+        [
+          theory(
+            "Check the channel, not the performance",
+            "A face, a voice, or a document can be synthesized. Before you move money, reset access, or change a public record, confirm the request on a channel you already trust: a known number, an in-person check, or a signed request in the system of record. AI detectors can be one hint. They are not the only check, and a detector that says “real” does not approve the payment.",
+          ),
+          multipleChoice(
+            "A voice asks for a wire",
+            "A call sounds like your finance lead and asks for an urgent wire. What do you do?",
+            [
+              { id: "callback", isCorrect: true, text: "Stop and confirm on a number or system you already trust" },
+              { id: "voice", isCorrect: false, text: "Send it, because the voice was familiar" },
+              { id: "detector", isCorrect: false, text: "Send it if one detector says the audio is real" },
+            ],
+            "Yes. Confirm on a channel the caller does not control.",
+            "A familiar voice or a single detector is not the approval.",
+          ),
+        ],
+      ),
+      chapter(
+        "cybersecurity-digital-trust",
+        3,
+        "secure-what-acts-alone",
+        "Secure what acts on its own",
+        "An autonomous system needs least privilege, a log, and a way to stop it.",
+        "🛑",
+        [
+          theory(
+            "Three controls for an agent that acts",
+            "If software can change a ticket, a payment, or a server, treat it like a new employee with a narrow role. Give it least privilege, log every action with the time and the tool, and keep a kill switch a person can reach. Use AI to draft detections for odd actions. Do not let the same agent both take the action and be the only system that watches itself.",
+          ),
+          yesNo(
+            "Who watches the agent?",
+            "Can the agent that sends payments also be the only log of what it sent?",
+            false,
+            "Correct. The log and the kill switch live outside the agent that acts.",
+            "A system that watches only itself can hide the action. Keep an outside log.",
+          ),
+        ],
+      ),
+      chapter(
+        "cybersecurity-digital-trust",
+        4,
+        "ai-on-the-defender-side",
+        "AI on the defender's side",
+        "Let AI triage and draft. A person confirms before you block someone or change a control.",
+        "🚨",
+        [
+          theory(
+            "Triage is not a verdict",
+            "Defenders get more from AI when it sorts alerts, drafts a detection from an incident you already confirmed, or explains a log line in plain language. They get less when it auto-blocks a customer or edits a firewall because a score was high. Set the line: the model may rank and draft. A person confirms a block, a lockdown, or a new control.",
+          ),
+          multipleChoice(
+            "A high-risk score",
+            "An AI triage tool marks an account as high risk. What is the next step?",
+            [
+              { id: "review", isCorrect: true, text: "A person reviews the evidence before any block or control change" },
+              { id: "block", isCorrect: false, text: "Block the account automatically so the score stays useful" },
+              { id: "ignore", isCorrect: false, text: "Ignore it, because models cannot help defenders" },
+            ],
+            "Yes. The model ranks the alert. A person confirms the action.",
+            "Use the score as triage. Do not skip the review, and do not throw the tool away.",
+          ),
+        ],
+      ),
+    ],
+  }),
 ];
 
 export const FUTURE_SKILL_PATH = [
@@ -1341,5 +1853,40 @@ export const FUTURE_SKILL_PATH = [
     horizon: "5–15 yrs",
     score: 8.5,
     help: "Unpredictable real-world work resists pure software automation",
+  },
+] as const;
+
+export const DIGITAL_TRUST_PATH = [
+  {
+    name: "AI Agent & Workflow Architects",
+    href: "/courses/ai-agent-workflow-architecture",
+    growth: null,
+    signal: "Design demand",
+    growthNote: "Connect agents to software you already run",
+    help: "Orchestrate multi-agent systems with one permission per job and a person at the stop",
+  },
+  {
+    name: "AI Governance, Compliance & Safety",
+    href: "/courses/ai-governance-compliance-safety",
+    growth: null,
+    signal: "Tightening rules",
+    growthNote: "Bias, provenance, and a signed check",
+    help: "Test models for bias, trace data, and use AI to prepare an audit you still sign",
+  },
+  {
+    name: "Data & Research Science",
+    href: "/courses/data-science-research-with-ai",
+    growth: 35,
+    signal: "35%",
+    growthNote: "Data scientists. Research scientists: 22%",
+    help: "Own the question and the metric. Let AI draft the measurement, not the result",
+  },
+  {
+    name: "Cybersecurity & Digital Trust",
+    href: "/courses/cybersecurity-digital-trust",
+    growth: 21,
+    signal: "21%",
+    growthNote: "Information security analysts, through 2035",
+    help: "Verify every request, catch a deepfake, and secure systems that act on their own",
   },
 ] as const;
