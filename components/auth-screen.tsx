@@ -1,7 +1,7 @@
 "use client";
 
 import type { UserSchema } from "@insforge/sdk";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import type { FormEvent } from "react";
 import { startTransition, useEffect, useEffectEvent, useRef, useState } from "react";
 import { 
@@ -216,7 +216,11 @@ function GradientGridIllustration({ mode }: { mode: AuthMode }) {
 
 export function AuthScreen() {
   const router = useRouter();
-  const [mode, setMode] = useState<AuthMode>("sign-in");
+  const searchParams = useSearchParams();
+  const requestedMode = searchParams.get("mode");
+  const [mode, setMode] = useState<AuthMode>(
+    requestedMode === "sign-up" ? "sign-up" : "sign-in",
+  );
   const [status, setStatus] = useState<StatusState>(getInitialStatusState);
   const [currentUser, setCurrentUser] = useState<UserSchema | null>(null);
   const [profile, setProfile] = useState<AppUserProfile | null>(null);
@@ -298,9 +302,15 @@ export function AuthScreen() {
     });
   }
 
-  function routeToDashboard() {
+  function routeAfterAuth() {
+    const next =
+      typeof window === "undefined"
+        ? null
+        : new URLSearchParams(window.location.search).get("next");
+    const destination = next === "/cyber-monday" ? next : "/dashboard";
+
     startTransition(() => {
-      router.replace("/dashboard");
+      router.replace(destination);
     });
   }
 
@@ -341,11 +351,16 @@ export function AuthScreen() {
     await syncUserToStrapi(user);
     await loadUserProfile(user.id);
 
+    const next =
+      typeof window === "undefined"
+        ? null
+        : new URLSearchParams(window.location.search).get("next");
+
     setStatus({
       tone: "success",
-      text: "Redirecting to the dashboard.",
+      text: next === "/cyber-monday" ? "Redirecting to the Cyber Monday offer." : "Redirecting to the dashboard.",
     });
-    routeToDashboard();
+    routeAfterAuth();
   }
 
   async function handleEmailAuthSubmit(event: FormEvent<HTMLFormElement>) {

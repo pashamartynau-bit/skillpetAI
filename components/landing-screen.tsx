@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import type { UserSchema } from "@insforge/sdk";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { CYBER_MONDAY, isCyberMondayActive } from "@/lib/billing";
 import { getInsforgeBrowserClient } from "@/lib/insforge-browser";
 import { cn } from "@/lib/utils";
 
@@ -232,6 +233,16 @@ export function LandingScreen() {
 
       {/* Header Navigation */}
       <header className="sticky top-0 z-50 mx-auto w-full max-w-7xl bg-[#eef4e6]/90 px-4 pb-2 pt-4 backdrop-blur-md sm:px-6 lg:px-8">
+        {isCyberMondayActive() ? (
+          <Link
+            href="/cyber-monday"
+            className="mb-2 flex items-center justify-between gap-3 rounded-2xl px-4 py-2.5 text-sm font-semibold"
+            style={{ backgroundColor: "#050814", color: "#f4f7ff" }}
+          >
+            <span>Cyber Monday · {CYBER_MONDAY.percentOff}% off Plus</span>
+            <span style={{ color: "#5ce1ff" }}>Claim {CYBER_MONDAY.code}</span>
+          </Link>
+        ) : null}
         <nav className="flex items-center justify-between bg-white/70 backdrop-blur-xl border border-white/40 rounded-3xl px-6 py-4 shadow-[0_8px_30px_rgb(16,35,18,0.03)] transition-all duration-300">
           
           {/* Logo */}
@@ -255,6 +266,7 @@ export function LandingScreen() {
             <a href="#features" className="text-sm font-semibold text-[#5a705d] hover:text-[#102312] transition-colors">How it works</a>
             <a href="#companions" className="text-sm font-semibold text-[#5a705d] hover:text-[#102312] transition-colors">Companions</a>
             <a href="#pricing" className="text-sm font-semibold text-[#5a705d] hover:text-[#102312] transition-colors">Pricing</a>
+            <Link href="/cyber-monday" className="text-sm font-semibold text-[#c026d3] hover:text-[#86198f] transition-colors">Cyber Monday</Link>
           </div>
 
           <div className="flex items-center gap-2">
@@ -314,6 +326,13 @@ export function LandingScreen() {
           className="landing-menu absolute left-4 right-4 top-full z-40 mt-2 rounded-3xl border border-[#102312]/10 p-6 shadow-2xl md:hidden"
         >
           <div className="flex flex-col gap-5">
+            <Link
+              href="/cyber-monday"
+              onClick={() => setIsMobileMenuOpen(false)}
+              className="text-base font-semibold text-[#c026d3]"
+            >
+              Cyber Monday · {CYBER_MONDAY.percentOff}% off
+            </Link>
             <a 
               href="#courses" 
               onClick={() => setIsMobileMenuOpen(false)}
