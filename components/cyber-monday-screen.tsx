@@ -1,10 +1,11 @@
 "use client";
 
 import type { UserSchema } from "@insforge/sdk";
+import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Check, Copy, Sparkles, Timer } from "lucide-react";
+import { Check, Copy, Timer } from "lucide-react";
 
 import {
   BILLING_PLANS,
@@ -132,9 +133,14 @@ export function CyberMondayScreen() {
       <div className="relative mx-auto flex w-full max-w-6xl flex-col px-4 pb-28 pt-5 sm:px-6 lg:px-8">
         <header className="flex items-center justify-between gap-4">
           <Link href="/" className="flex items-center gap-3">
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#3cc74f] text-white">
-              <Sparkles className="h-5 w-5" />
-            </span>
+            <Image
+              src="/logo.png"
+              alt=""
+              width={36}
+              height={36}
+              priority
+              className="h-9 w-9 rounded-xl object-cover"
+            />
             <span className="font-heading text-lg font-bold">
               Omni <span className="text-[#5ce1ff]">AI</span>
             </span>
