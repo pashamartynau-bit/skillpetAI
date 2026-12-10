@@ -48,21 +48,6 @@ export const metadata: Metadata = {
       "Learn how AI works with short courses on models, prompting, agents, and checking answers.",
     images: ["/icons/icon-512.png"],
   },
-  icons: {
-    icon: [
-      { url: "/favicon.ico", sizes: "any" },
-      { url: "/icons/favicon-16.png", sizes: "16x16", type: "image/png" },
-      { url: "/icons/favicon-32.png", sizes: "32x32", type: "image/png" },
-      { url: "/icons/favicon-48.png", sizes: "48x48", type: "image/png" },
-      { url: "/icons/favicon-150.png", sizes: "150x150", type: "image/png" },
-      { url: "/icons/favicon.ico", sizes: "48x48", type: "image/x-icon" },
-    ],
-    shortcut: ["/favicon.ico"],
-    apple: [
-      { url: "/icons/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
-      { url: "/icons/favicon-150.png", sizes: "150x150", type: "image/png" },
-    ],
-  },
 };
 
 export default function RootLayout({
