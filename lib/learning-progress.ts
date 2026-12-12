@@ -3,6 +3,7 @@
 import { format } from "date-fns";
 
 import { buildAuthenticatedHeaders } from "@/lib/authenticated-fetch";
+import { getInsforgeAccessToken } from "@/lib/insforge-browser";
 import {
   appendActivityTimestamp,
   buildChapterProgressKey,
@@ -51,7 +52,15 @@ function setSnapshot(nextSnapshot: LearningProgressSnapshot) {
   return progressSnapshot;
 }
 
-async function readResponsePayload(response: Response) {
+function keepsProgressOnThisDevice() {
+  return getInsforgeAccessToken() === "demo-token";
+}
+
+async function readResponsePayload(response: Response, localSnapshot: LearningProgressSnapshot) {
+  if (response.status === 401 && keepsProgressOnThisDevice()) {
+    return localSnapshot;
+  }
+
   const payload = (await response.json()) as LearningProgressResponse;
 
   if (!response.ok || !payload.snapshot) {
@@ -87,7 +96,7 @@ async function persistSnapshot(nextSnapshot: LearningProgressSnapshot) {
       });
 
       const savedSnapshot = normalizeLearningProgressSnapshot(
-        await readResponsePayload(response),
+        await readResponsePayload(response, nextSnapshot),
       );
 
       if (activeInsforgeUserId === insforgeUserId) {
@@ -140,7 +149,7 @@ export async function hydrateLearningProgress(insforgeUserId: string) {
       );
 
       const nextSnapshot = normalizeLearningProgressSnapshot(
-        await readResponsePayload(response),
+        await readResponsePayload(response, readSnapshot()),
       );
 
       if (activeInsforgeUserId === insforgeUserId) {
