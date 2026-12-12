@@ -1,6 +1,8 @@
 "use client";
 
 import Link from "next/link";
+
+import { buildAuthenticatedHeaders } from "@/lib/authenticated-fetch";
 import { ArrowRight, BookOpen, MessageCircle, Send, Sparkles, X } from "lucide-react";
 import { useState } from "react";
 
@@ -59,7 +61,7 @@ export function CourseGuideChat() {
       ];
       const response = await fetch("/api/guide", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: buildAuthenticatedHeaders({ "Content-Type": "application/json" }),
         body: JSON.stringify({ messages: history }),
       });
       const payload = (await response.json()) as {

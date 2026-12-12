@@ -1,26 +1,8 @@
+import { NextResponse } from "next/server";
 import { createClient, type UserSchema } from "@insforge/sdk";
 
 const INSFORGE_BASE_URL = process.env.NEXT_PUBLIC_INSFORGE_BASE_URL;
 const INSFORGE_ANON_KEY = process.env.NEXT_PUBLIC_INSFORGE_ANON_KEY;
-
-function createDemoUser(): UserSchema {
-  const timestamp = new Date().toISOString();
-
-  const demo = {
-    created_at: timestamp,
-    email: "demo@skillpet.ai",
-    emailVerified: true,
-    id: "demo-user-1",
-    last_sign_in_at: timestamp,
-    profile: {
-      avatar_url: "/characters/Byte_1.png",
-      name: "Demo Learner",
-    },
-    updated_at: timestamp,
-  } as unknown as UserSchema;
-
-  return demo;
-}
 
 function getInsforgeConfig() {
   if (!INSFORGE_BASE_URL || !INSFORGE_ANON_KEY) {
@@ -44,22 +26,35 @@ export function getBearerTokenFromRequest(request: Request) {
   return token || null;
 }
 
-export async function getAuthenticatedInsforgeUser(request: Request): Promise<UserSchema | null> {
-  const accessToken = getBearerTokenFromRequest(request);
-
-  if (!INSFORGE_BASE_URL || !INSFORGE_ANON_KEY) {
-    if (!accessToken || accessToken === "demo-token") {
-      return createDemoUser();
-    }
+export function authErrorResponse(error: unknown) {
+  if (!(error instanceof Error) || error.message !== "Unauthorized") {
     return null;
   }
 
-  if (!accessToken) {
+  return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+}
+
+export function forbiddenUserResponse() {
+  return NextResponse.json(
+    { error: "Authenticated user does not match this request." },
+    { status: 403 },
+  );
+}
+
+export function sameAuthenticatedUser(user: UserSchema, requestedUserId: string | null | undefined) {
+  return Boolean(requestedUserId) && requestedUserId === user.id;
+}
+
+export async function getAuthenticatedInsforgeUser(request: Request): Promise<UserSchema | null> {
+  const accessToken = getBearerTokenFromRequest(request);
+  const config = getInsforgeConfig();
+
+  if (!config || !accessToken || accessToken === "demo-token") {
     return null;
   }
 
   const client = createClient({
-    ...getInsforgeConfig(),
+    ...config,
     accessToken,
   });
   const { data, error } = await client.auth.getCurrentUser();
@@ -80,4 +75,3 @@ export async function requireAuthenticatedInsforgeUser(request: Request) {
 
   return user;
 }
-
