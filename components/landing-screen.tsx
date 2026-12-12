@@ -15,7 +15,7 @@ import {
 } from "lucide-react";
 import type { UserSchema } from "@insforge/sdk";
 import { ThemeToggle } from "@/components/theme-toggle";
-import { DIGITAL_TRUST_PATH, FUTURE_SKILL_PATH } from "@/lib/ai-courses";
+import { DIGITAL_TRUST_PATH, FUTURE_SKILL_PATH } from "@/lib/course-paths";
 import { getInsforgeBrowserClient } from "@/lib/insforge-browser";
 import { cn } from "@/lib/utils";
 
