@@ -443,7 +443,7 @@ export const AI_COURSE_SOURCES: StrapiCourse[] = [
     accessType: "freemium",
     banner: "/characters/Nimbus_1.png",
     difficultyLevel: "Intermediate",
-    estimatedMinutes: 28,
+    estimatedMinutes: 32,
     name: "Working with AI Agents",
     shortDescription:
       "Learn how an agent uses a model plus tools, how to give it a bounded job, and when to keep the work yourself.",
@@ -503,6 +503,21 @@ export const AI_COURSE_SOURCES: StrapiCourse[] = [
             ],
             "The bounded job names the files, the change, and what to leave alone.",
             "Look for a finish line and a limit. Credentials are not a task to delegate.",
+          ),
+          theory(
+            "Popular agents are not interchangeable",
+            "A bounded job still has to land on the agent that lives where the work is. Muse is the easier start for one person's calendar, email, shopping, and bookings, including from WhatsApp, and it keeps that person on a dedicated machine with a gatekeeper on outbound actions. Grok Bot is the better fit when several named bots should hand work off and repeat it on a cloud computer. The bots you create share that computer. Copilot, Gemini, and the coding agents fit when the work is already in Office, Google, or a repository. The Choosing an AI Agent course walks the full comparison.",
+          ),
+          multipleChoice(
+            "Muse or Grok Bot",
+            "You want a personal assistant for reservations and a grocery list, and you want the simplest start. Which is the better fit?",
+            [
+              { id: "muse", isCorrect: true, text: "Muse" },
+              { id: "grok", isCorrect: false, text: "Grok Bot, because every personal errand needs several bots" },
+              { id: "code", isCorrect: false, text: "A coding agent" },
+            ],
+            "Yes. One person's errands and an easy start fit Muse.",
+            "Several bots and a repository are different jobs. This one is personal admin.",
           ),
         ],
       ),
@@ -1418,7 +1433,7 @@ export const AI_COURSE_SOURCES: StrapiCourse[] = [
     accessType: "freemium",
     banner: "/characters/Nimbus.png",
     difficultyLevel: "Intermediate",
-    estimatedMinutes: 22,
+    estimatedMinutes: 26,
     name: "AI Agent & Workflow Architecture",
     shortDescription:
       "Design multi-agent systems, connect them to software you already run, and keep a safety stop between agents.",
@@ -1446,6 +1461,17 @@ export const AI_COURSE_SOURCES: StrapiCourse[] = [
             ],
             "The record, the rule check, and the stop are separate boxes.",
             "Keep the system of record, the policy check, and the human stop distinct.",
+          ),
+          theory(
+            "Two ways agents are walled off",
+            "When several agents share work, ask where the wall is. Meta Muse puts one person on a dedicated machine and uses a separate Sentinel check before actions leave that machine. Grok Bot lets many named bots share one cloud computer for that person. Handoffs are easier, and one bot can see the files and logins the others use. Shared work wants that handoff. A personal account with payments and home details wants the tighter gate.",
+          ),
+          trueFalse(
+            "A computer per bot",
+            "On Grok Bot, each of your bots gets its own computer that the others cannot see.",
+            false,
+            "Right. Your bots share one computer. The wall is between people, not between your bots.",
+            "Isolation on Grok Bot is per person. The bots on your account share the machine.",
           ),
         ],
       ),
@@ -1804,6 +1830,127 @@ export const AI_COURSE_SOURCES: StrapiCourse[] = [
             ],
             "Yes. The model ranks the alert. A person confirms the action.",
             "Use the score as triage. Do not skip the review, and do not throw the tool away.",
+          ),
+        ],
+      ),
+    ],
+  }),
+  course(16, {
+    accessType: "free",
+    banner: "/characters/Milo.png",
+    difficultyLevel: "Beginner",
+    estimatedMinutes: 20,
+    name: "Choosing an AI Agent",
+    shortDescription:
+      "A short lesson plan for the popular AI agents: where each is used, what they share, and when Muse, Grok Bot, or another agent is the better fit.",
+    slug: "choosing-an-ai-agent",
+    chapters: [
+      chapter(
+        "choosing-an-ai-agent",
+        1,
+        "where-agents-are-used",
+        "Where the popular agents are used",
+        "Start with the place the work already lives.",
+        "🗺️",
+        [
+          theory(
+            "The lesson plan",
+            "This course has four stops. First, where the popular agents are used. Second, what they share. Third, Muse and Grok Bot, the pair people compare for personal errands versus multi-agent work. Fourth, a way to choose. Products and prices change, so treat the fit as the lesson and confirm the current app before you connect an account.",
+          ),
+          theory(
+            "Reach follows the apps people already open",
+            "A 2026 study of products that take a goal and carry out the steps, rather than only answer a chat, found the widest reach in a few places. ChatGPT Agent is the broad one: multi-step research, bookings, and file work for people who are not inside one company's apps. Microsoft 365 Copilot is used most where the work already lives in Word, Excel, Outlook, and Teams. Gemini Agent Mode is used most where the work already lives in Gmail, Drive, Chrome, and Android. Coding agents, including GitHub Copilot, Claude Code, and Cursor, are used most inside a repository. Grok Bot is used most for named bots that keep work running on a cloud computer. Meta Muse is used most for one person's errands: calendar, email, shopping, and bookings. Salesforce Agentforce shows up most inside customer and sales systems. The order moves. The useful question is where your work already sits.",
+          ),
+          multipleChoice(
+            "Match the workplace",
+            "Your team writes every week in Word and Outlook. Which agent is the first place to try?",
+            [
+              { id: "copilot", isCorrect: true, text: "Microsoft 365 Copilot" },
+              { id: "muse", isCorrect: false, text: "Muse, because it is the easiest personal app" },
+              { id: "code", isCorrect: false, text: "A coding agent" },
+            ],
+            "Yes. Copilot sits inside the Office apps the team already uses.",
+            "Start from the apps the work already lives in.",
+          ),
+        ],
+      ),
+      chapter(
+        "choosing-an-ai-agent",
+        2,
+        "what-they-share",
+        "What the popular agents share",
+        "Different homes, the same kind of risk.",
+        "🔁",
+        [
+          theory(
+            "Four shared habits",
+            "The popular agents take a goal and break it into steps. They can use tools such as a browser, files, or an app you already open. They remember some of what you told them. And they can still send the wrong message, buy the wrong thing, or change the wrong file. A bounded job, and a stop before money, messages, and access changes, belongs on every one of them. Popularity does not make one of them the right tool for every job.",
+          ),
+          trueFalse(
+            "Popular means universal",
+            "If an agent has the most users, it is the best choice for every task.",
+            false,
+            "Right. Reach and fit are different. Match the agent to the job.",
+            "A widely used agent can still be the wrong one for this task.",
+          ),
+        ],
+      ),
+      chapter(
+        "choosing-an-ai-agent",
+        3,
+        "muse-or-grok-bot",
+        "Muse or Grok Bot",
+        "Neither is better at every job. The split is personal admin versus multi-agent work.",
+        "⚖️",
+        [
+          theory(
+            "Same idea, different shape",
+            "Muse and Grok Bot can both act on a computer and follow up later. Both still need you before a costly action. The difference is how many agents you run, and where the wall sits.",
+          ),
+          theory(
+            "When Muse is the better fit",
+            "Choose Muse for everyday personal admin: scheduling, calendars, email, shopping, bookings, and personal goals. It is built for a low-friction start in the Muse app, on the web, or in WhatsApp, and a free tier has been offered in the US alongside paid tiers. It helps if you already spend time in Meta apps such as Instagram and want one assistant. Muse runs on a dedicated virtual machine, and a separate gatekeeper, Sentinel, checks actions that leave that machine.",
+          ),
+          theory(
+            "When Grok Bot is the better fit",
+            "Choose Grok Bot when you want several named bots, such as a researcher, a writer, and a tracker, that coordinate and hand tasks to each other. It uses a persistent cloud computer with a browser, files, and a terminal, so a routine can keep running after you close your laptop. That suits multi-step business, coding, and research work, and team-style plans. It requires an eligible paid plan, such as Cursor or SuperGrok. Every bot you create shares that one user-scoped computer, so a file or a login placed there is available to your other bots.",
+          ),
+          multipleChoice(
+            "Which job fits Grok Bot?",
+            "You want a researcher bot and a writer bot to hand a weekly brief back and forth while your laptop is closed. Which is the better fit?",
+            [
+              { id: "grok", isCorrect: true, text: "Grok Bot" },
+              { id: "muse", isCorrect: false, text: "Muse, because it is easier to open" },
+              { id: "either", isCorrect: false, text: "Either one, because they isolate each bot on its own computer" },
+            ],
+            "Yes. Named bots that hand work off on a shared cloud computer are the Grok Bot shape.",
+            "An easy start is Muse's strength. This job is several bots and a repeating workflow.",
+          ),
+        ],
+      ),
+      chapter(
+        "choosing-an-ai-agent",
+        4,
+        "pick-for-the-job",
+        "Pick the agent for the job",
+        "Use the place, the number of roles, and the stop.",
+        "✅",
+        [
+          theory(
+            "A short rule",
+            "Match the agent to the place the work already lives, then to the shape of the job. One personal thread of errands fits Muse. Several roles and a repeating workflow fit Grok Bot. A document the team already keeps in Microsoft 365 fits Copilot. Mail and files inside Google fit Gemini. A change across a code repository fits Cursor, Claude Code, or GitHub Copilot. A mixed task that is not tied to one suite fits ChatGPT Agent. If two could do it, pick the one you can watch and stop. Confirm the current plan before you pay or connect an account.",
+          ),
+          matching(
+            "Match the job",
+            "Match each job with the agent that fits it best.",
+            [
+              { id: "errand", left: "A weekly calendar and a grocery order", right: "Muse" },
+              { id: "bots", left: "Three named bots on one repeating routine", right: "Grok Bot" },
+              { id: "sheet", left: "A spreadsheet the team already keeps in Excel", right: "Microsoft 365 Copilot" },
+              { id: "repo", left: "A bug fix across a code repository", right: "A coding agent" },
+            ],
+            "The place and the shape of the job pick the agent.",
+            "Personal errands, shared bot routines, Office files, and repositories are four different fits.",
           ),
         ],
       ),
