@@ -1,4 +1,5 @@
 import type { AppUserProfile } from "@/lib/app-user-profile";
+import { buildAuthenticatedHeaders } from "@/lib/authenticated-fetch";
 
 type ProfileResponse = {
   error?: string;
@@ -17,6 +18,7 @@ export async function fetchUserProfile(insforgeUserId: string) {
     `/api/profile?insforgeUserId=${encodeURIComponent(insforgeUserId)}`,
     {
       method: "GET",
+      headers: buildAuthenticatedHeaders(),
       cache: "no-store",
     },
   );
@@ -37,9 +39,9 @@ export async function fetchUserProfile(insforgeUserId: string) {
 export async function updateUserProfile(payload: ProfileUpdatePayload) {
   const response = await fetch("/api/profile", {
     method: "PATCH",
-    headers: {
+    headers: buildAuthenticatedHeaders({
       "Content-Type": "application/json",
-    },
+    }),
     body: JSON.stringify(payload),
   });
 
