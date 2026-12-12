@@ -1913,7 +1913,7 @@ export const AI_COURSE_SOURCES: StrapiCourse[] = [
           ),
           theory(
             "When Grok Bot is the better fit",
-            "Choose Grok Bot when you want several named bots, such as a researcher, a writer, and a tracker, that coordinate and hand tasks to each other. It uses a persistent cloud computer with a browser, files, and a terminal, so a routine can keep running after you close your laptop. That suits multi-step business, coding, and research work, and team-style plans. It requires an eligible paid plan, such as Cursor or SuperGrok. Every bot you create shares that one user-scoped computer, so a file or a login placed there is available to your other bots.",
+            "Choose Grok Bot when the work should belong to named teammates, not a fresh chat. The Field School ladder starts with one bot and one job, then a cloud computer whose logins are shared, so the next bot does not sign into the browser again. You can still reach your own machines. A recorded click path becomes a skill, and a routine runs that skill after the laptop closes. Several specialists can share one thread and correct each other. Early access was described on a paid plan such as Cursor Ultra or SuperGrok Heavy, with a weekly allowance and extra use billed by tokens. Confirm the current plan. The practice course is Grok Bot Field School.",
           ),
           multipleChoice(
             "Which job fits Grok Bot?",
@@ -1951,6 +1951,260 @@ export const AI_COURSE_SOURCES: StrapiCourse[] = [
             ],
             "The place and the shape of the job pick the agent.",
             "Personal errands, shared bot routines, Office files, and repositories are four different fits.",
+          ),
+        ],
+      ),
+    ],
+  }),
+  course(17, {
+    accessType: "free",
+    banner: "/characters/Uni_1.png",
+    difficultyLevel: "Beginner",
+    estimatedMinutes: 100,
+    name: "Grok Bot Field School",
+    shortDescription:
+      "An AI lesson from the Field School ladder for Grok Bot: one named teammate, a shared cloud computer, a recorded task, a routine with a success check, then a staff that can ship.",
+    slug: "grok-bot-field-school",
+    chapters: [
+      chapter(
+        "grok-bot-field-school",
+        1,
+        "a-teammate-you-can-text",
+        "A teammate you can text",
+        "Stop treating it as a bigger chat box.",
+        "💬",
+        [
+          theory(
+            "The ladder",
+            "This course follows the Field School ladder for Grok Bot, the same path published at field-school.apps.grok.bot and portal.fieldschool.ai/c/grok-bot. Ten stations, from one job to a staff that can keep working while you sleep. Field School compares Grok Bot with OpenClaw and Hermes, where every new agent had to sign into the browser again and copy its config. The primitive here is a named teammate you can text, with a computer, on the desktop and on the phone. Before you hire one, list work you already hand to a colleague over text. Star the repetitive jobs. Write the outcome in one sentence, not the steps.",
+          ),
+          multipleChoice(
+            "What is the primitive?",
+            "What should Grok Bot feel like, before you talk about models or plugins?",
+            [
+              { id: "teammate", isCorrect: true, text: "A named teammate you can text, with a computer" },
+              { id: "box", isCorrect: false, text: "A bigger prompt box" },
+              { id: "local", isCorrect: false, text: "A local model running only in a terminal" },
+            ],
+            "Yes. The later stations all start from a teammate with a job.",
+            "A prompt box and a local terminal are not the shape of this product.",
+          ),
+        ],
+      ),
+      chapter(
+        "grok-bot-field-school",
+        2,
+        "the-two-computers",
+        "The two computers",
+        "Shared logins are the product. Your own machines are still reachable.",
+        "🖥️",
+        [
+          theory(
+            "One cloud desktop, plus your hardware",
+            "OpenClaw and Hermes made Ray Fernando re-authenticate every new agent. Grok Bot keeps one cloud computer in a data center. A fresh desktop can open with the same shared cookies, so Gmail, Slack, Notion, Luma, or Vercel can already be signed in. The bots on your account share those logins. They are not separate security zones. You can still reach your own machines, such as a laptop or a Mac Mini, over Tailscale or SSH. Sensitive actions go through a review. A bot that can run only while your laptop is open is still a demo.",
+          ),
+          multipleChoice(
+            "What do shared cookies save?",
+            "A new bot opens a fresh browser on the cloud computer. What is still true?",
+            [
+              { id: "same", isCorrect: true, text: "It is a different browser with the same shared credentials" },
+              { id: "new", isCorrect: false, text: "It is a brand-new account with no logins" },
+              { id: "resign", isCorrect: false, text: "You must sign every bot into Chrome by hand" },
+            ],
+            "Yes. The fresh desktop keeps the shared logins.",
+            "The point of the cloud computer is that the next bot does not start logged out.",
+          ),
+        ],
+      ),
+      chapter(
+        "grok-bot-field-school",
+        3,
+        "hire-one-job",
+        "Hire one bot, one job",
+        "Do not start with a fleet.",
+        "➕",
+        [
+          theory(
+            "One outcome, then tools",
+            "The plus button asks what this bot is around for, such as content, research, or ops. You correct the shape it proposes. One persona. One outcome. Then you connect tools. A staff of confused generalists is how a chat full of agents goes noisy. If the job sentence needs a second bot to make sense, the job is too big. You can add members to a conversation later. You do not start there.",
+          ),
+          multipleChoice(
+            "The first hire",
+            "What is the right first hire?",
+            [
+              { id: "one", isCorrect: true, text: "One bot, one job, and one first message" },
+              { id: "twelve", isCorrect: false, text: "Twelve bots on day one" },
+              { id: "none", isCorrect: false, text: "A bot with no job, so it can be creative" },
+            ],
+            "Yes. Name the job before you add a fleet.",
+            "A fleet without a job is the failure this station is trying to prevent.",
+          ),
+        ],
+      ),
+      chapter(
+        "grok-bot-field-school",
+        4,
+        "plugins-and-mcp",
+        "Plugins and MCP",
+        "Connect the minimum tools that make the job real.",
+        "🔌",
+        [
+          theory(
+            "Three connectors, then stop",
+            "Plugins are how the teammate touches the business: Gmail, Calendar, Slack, Notion, Vercel, or an MCP you add yourself. Vercel is how a request to make a dashboard leaves the chat and becomes a URL. If a server is not in the catalog, the bot can still look for an MCP and sign in through the browser. Ray's example was a Withings scale that was not listed. Give the first bot three connectors. If the job needs six, go back and shrink the job. A teammate with no connectors is a diary. More plugins are not more power while the job is still vague.",
+          ),
+          trueFalse(
+            "Unlisted tools",
+            "If a tool is not in the plugin catalog, the bot cannot reach it.",
+            false,
+            "Right. It can hunt for an MCP and sign in with the browser.",
+            "An unlisted server can still be attached, then authenticated on the cloud computer.",
+          ),
+        ],
+      ),
+      chapter(
+        "grok-bot-field-school",
+        5,
+        "teach-the-task",
+        "Teach the task",
+        "If a human already knows the clicks, demonstrate them.",
+        "🎬",
+        [
+          theory(
+            "Record the path",
+            "Teach Task records you clicking a workflow on the cloud computer and saves a skill. It fits the same admin form, the same portal, the same exception. The parking-ticket example is a photo in, the city form filled, and a person entering the card at the end. Codex and Claude can record a path too. The difference here is a named teammate that keeps the skill in a chat. This sits under routines and under a staff conversation. Do not describe a known click path only in prose.",
+          ),
+          multipleChoice(
+            "When to record",
+            "When is Teach Task the right move?",
+            [
+              { id: "repeats", isCorrect: true, text: "The click path already exists and repeats" },
+              { id: "strategy", isCorrect: false, text: "You need a brand-new product strategy" },
+              { id: "train", isCorrect: false, text: "You want to train a new foundation model" },
+            ],
+            "Yes. Demonstrate the path you already know.",
+            "A new strategy and a new model are not a recording of an existing click path.",
+          ),
+        ],
+      ),
+      chapter(
+        "grok-bot-field-school",
+        6,
+        "routines-that-wake",
+        "Routines that wake up",
+        "A skill you have to remember is still a chore.",
+        "⏰",
+        [
+          theory(
+            "Name, when, and what done means",
+            "A routine belongs to a bot. You name it, say what it should do, and say when it runs. You can ask the chat to create it. The health example checks a morning weigh-in, nags if it is missing, and reviews the week on Sunday. Triggers can also be events, such as a Sentry alert, a PagerDuty page, or a new Linear issue. A routine without a success check is a notification you will mute. Write what done looks like, and the exact message if it fails. A weekly review should read the bot's memory, not only the last run.",
+          ),
+          trueFalse(
+            "A routine with no check",
+            "A routine that never says what done looks like is still a reliable system.",
+            false,
+            "Right. Without a success check it becomes a notification you mute.",
+            "Write the done condition and the failure message before you trust the schedule.",
+          ),
+        ],
+      ),
+      chapter(
+        "grok-bot-field-school",
+        7,
+        "a-staff-in-one-thread",
+        "A staff in one thread",
+        "Specialists keep their jobs and may correct each other.",
+        "👥",
+        [
+          theory(
+            "Different memory, one conversation",
+            "Multi-bot chat pays off when each bot knows something the others do not. In the Field School example, a generalist holds the machines, a researcher names the platform limits, and a health bot that knows the week's numbers can veto a design that ignores them. They share a thread, including on the phone, and you can leave. If every bot has the same prompt, you built a committee. Give one bot an explicit veto in its lane.",
+          ),
+          multipleChoice(
+            "When the thread helps",
+            "When does a multi-bot thread earn its keep?",
+            [
+              { id: "specialists", isCorrect: true, text: "Specialists hold different memory and may veto each other" },
+              { id: "same", isCorrect: false, text: "Every bot is given the same prompt" },
+              { id: "everyone", isCorrect: false, text: "You mention everyone and then turn the phone off" },
+            ],
+            "Yes. Different knowledge, and permission to correct each other.",
+            "Identical prompts do not make a staff.",
+          ),
+        ],
+      ),
+      chapter(
+        "grok-bot-field-school",
+        8,
+        "ship-from-the-chat",
+        "Ship from the chat",
+        "Gather the facts, then ship the smallest artifact the data proves you need.",
+        "🚀",
+        [
+          theory(
+            "Dashboard first",
+            "In the Luma story, the cloud computer was already signed into the event. About 187 people had signed up. The bot found 32 lightning-talk hopefuls in that sheet. A dashboard came first. An app came only when eight slots were not enough and the host wanted QR applications, real demos, and no pitch decks. The stack the bot reached for was Next.js on Vercel, Convex, and Clerk, through a cloud agent. Ray did not write the components. He still pasted credentials after the agent merged. Computer use gathers the facts. Plugins ship the artifact. The human leftover is the keys, not the scaffolding. Write three things you refuse to build in the first version.",
+          ),
+          multipleChoice(
+            "What stayed with the person?",
+            "After the event app was merged, what did the person still have to do?",
+            [
+              { id: "keys", isCorrect: true, text: "Paste the credentials and keys" },
+              { id: "components", isCorrect: false, text: "Write every interface component by hand" },
+              { id: "chrome", isCorrect: false, text: "Sign each new agent into the browser again" },
+            ],
+            "Yes. The leftover work was credentials, after the agent had merged.",
+            "The scaffolding was the agent's job. The keys stayed with the person.",
+          ),
+        ],
+      ),
+      chapter(
+        "grok-bot-field-school",
+        9,
+        "go-deep-then-parallel",
+        "Go deep, then go parallel",
+        "Parallel agents need a written handoff and a quality bar.",
+        "🥔",
+        [
+          theory(
+            "Potato mode",
+            "Field School's potato mode is a quality harness for a night of parallel work, not a request for more lines of code. Go deep on one design first. Then hand the staff a written source of truth, a quality bar, and a verifier. Ray's example was leaving a redesign doc and waking up to a reviewed set of commits, not to a different product. A second model, a checklist, or you in the morning has to be named before you go to sleep. Parallel agents without that bar are a team that ships slop.",
+          ),
+          multipleChoice(
+            "What is potato mode for?",
+            "What is the job of running agents in parallel overnight?",
+            [
+              { id: "bar", isCorrect: true, text: "Run them against a quality bar and a written handoff" },
+              { id: "lines", isCorrect: false, text: "Maximize the number of lines changed" },
+              { id: "skip", isCorrect: false, text: "Replace review forever" },
+            ],
+            "Yes. Parallel work still needs a document and a check.",
+            "More code without a handoff is how you wake up to a different product.",
+          ),
+        ],
+      ),
+      chapter(
+        "grok-bot-field-school",
+        10,
+        "run-it-as-a-business",
+        "Run it as a business",
+        "Put the cost next to the hours, and keep a person on send, pay, and approve.",
+        "📒",
+        [
+          theory(
+            "One use case, a kill switch",
+            "The business close is not to buy every subscription. Record the admin work you already do, put the plan's cost next to the hours or the hire it replaces, and keep a human on send, pay, and approve. Field School's frame for early access was on the order of a two-hundred-dollar plan against a week of clicking, and it says to confirm that number because plans change. Pick one use case for the next two weeks. Score the hours, the blast radius if it is wrong, and whether a person must approve. Write the error that means you unplug the routine. An internet-connected agent is not perfectly safe. A sandbox is not the same as safe. That is why a person stays on the costly actions.",
+          ),
+          multipleChoice(
+            "The close",
+            "What is the business decision at the end of the ladder?",
+            [
+              { id: "record", isCorrect: true, text: "Record the admin work, compare the cost with the hours, and keep a person on send, pay, and approve" },
+              { id: "all", isCorrect: false, text: "Buy every AI subscription at once" },
+              { id: "wait", isCorrect: false, text: "Wait for a future model before doing any of the work" },
+            ],
+            "Yes. One recorded job, a cost you can compare, and a person on the costly actions.",
+            "Buying everything, or waiting forever, skips the job you can already record.",
           ),
         ],
       ),

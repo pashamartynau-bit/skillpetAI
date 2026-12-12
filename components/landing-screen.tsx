@@ -135,6 +135,12 @@ const START_COURSES = [
     href: "/courses/choosing-an-ai-agent",
   },
   {
+    name: "Grok Bot Field School",
+    detail: "One teammate, a shared computer, a routine, then a staff that can ship.",
+    meta: "Beginner · 10 stations · Free",
+    href: "/courses/grok-bot-field-school",
+  },
+  {
     name: "AI for Everyday Work",
     detail: "Draft and summarize without pasting private details.",
     meta: "Intermediate · 22 min",
@@ -492,11 +498,11 @@ export function LandingScreen() {
 
               <div className="pt-6 grid grid-cols-3 gap-4 border-t border-[#102312]/10 max-w-md mx-auto lg:mx-0">
                 <div>
-                  <p className="text-2xl sm:text-3xl font-bold font-heading text-[#102312]">16</p>
+                  <p className="text-2xl sm:text-3xl font-bold font-heading text-[#102312]">17</p>
                   <p className="text-xs text-[#5a705d]">AI courses</p>
                 </div>
                 <div>
-                  <p className="text-2xl sm:text-3xl font-bold font-heading text-[#102312]">63</p>
+                  <p className="text-2xl sm:text-3xl font-bold font-heading text-[#102312]">73</p>
                   <p className="text-xs text-[#5a705d]">Short chapters</p>
                 </div>
                 <div>
