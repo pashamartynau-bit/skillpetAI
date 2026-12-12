@@ -125,8 +125,20 @@ const START_COURSES = [
   {
     name: "Working with AI Agents",
     detail: "Give a model tools, then read the steps it takes.",
-    meta: "Intermediate · 28 min",
+    meta: "Intermediate · 32 min",
     href: "/courses/working-with-ai-agents",
+  },
+  {
+    name: "Choosing an AI Agent",
+    detail: "See where Muse, Grok Bot, Copilot, Gemini, and the coding agents fit.",
+    meta: "Beginner · 20 min · Free",
+    href: "/courses/choosing-an-ai-agent",
+  },
+  {
+    name: "Grok Bot Field School",
+    detail: "One teammate, a shared computer, a routine, then a staff that can ship.",
+    meta: "Beginner · 10 stations · Free",
+    href: "/courses/grok-bot-field-school",
   },
   {
     name: "AI for Everyday Work",
@@ -143,7 +155,7 @@ const START_COURSES = [
   {
     name: "AI Agent & Workflow Architecture",
     detail: "Connect multi-agent systems to the software you already run.",
-    meta: "Intermediate · 22 min",
+    meta: "Intermediate · 26 min",
     href: "/courses/ai-agent-workflow-architecture",
   },
   {
@@ -164,7 +176,7 @@ const START_COURSES = [
 const FAQS = [
   {
     question: "What is Omni AI?",
-    answer: "Omni AI is a gamified way to learn how AI works. Short courses cover models, prompting, agents, checking an answer, governance and safety, data and research work, and digital trust. Your companion levels up as you finish them."
+    answer: "Omni AI is a gamified way to learn how AI works. Short courses cover models, prompting, agents, how to choose among popular agents, checking an answer, governance and safety, data and research work, and digital trust. Your companion levels up as you finish them."
   },
   {
     question: "How does the pet evolution work?",
@@ -486,11 +498,11 @@ export function LandingScreen() {
 
               <div className="pt-6 grid grid-cols-3 gap-4 border-t border-[#102312]/10 max-w-md mx-auto lg:mx-0">
                 <div>
-                  <p className="text-2xl sm:text-3xl font-bold font-heading text-[#102312]">15</p>
+                  <p className="text-2xl sm:text-3xl font-bold font-heading text-[#102312]">17</p>
                   <p className="text-xs text-[#5a705d]">AI courses</p>
                 </div>
                 <div>
-                  <p className="text-2xl sm:text-3xl font-bold font-heading text-[#102312]">59</p>
+                  <p className="text-2xl sm:text-3xl font-bold font-heading text-[#102312]">73</p>
                   <p className="text-xs text-[#5a705d]">Short chapters</p>
                 </div>
                 <div>
