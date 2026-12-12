@@ -27,6 +27,8 @@ export type {
 } from "@/lib/learning-progress-shared";
 
 const LEARNING_PROGRESS_UPDATED_EVENT = "skillpet:learning-progress-updated";
+const LOCAL_LEARNER_KEY = "skillpet-local-learner";
+const LOCAL_PROGRESS_KEY = "skillpet-local-progress";
 
 let activeInsforgeUserId: string | null = null;
 let progressSnapshot = createDefaultLearningProgressSnapshot();
@@ -52,59 +54,102 @@ function setSnapshot(nextSnapshot: LearningProgressSnapshot) {
   return progressSnapshot;
 }
 
-function keepsProgressOnThisDevice() {
-  return getInsforgeAccessToken() === "demo-token";
-}
-
-async function readResponsePayload(response: Response, localSnapshot: LearningProgressSnapshot) {
-  if (response.status === 401 && keepsProgressOnThisDevice()) {
-    return localSnapshot;
+function readLocalLearnerId() {
+  if (typeof window === "undefined") {
+    return "local-learner";
   }
 
-  const payload = (await response.json()) as LearningProgressResponse;
-
-  if (!response.ok || !payload.snapshot) {
-    throw new Error(payload.error ?? "Failed to sync learning progress.");
+  const existing = window.localStorage.getItem(LOCAL_LEARNER_KEY);
+  if (existing) {
+    return existing;
   }
 
-  return payload.snapshot;
+  const created = `local-${crypto.randomUUID()}`;
+  window.localStorage.setItem(LOCAL_LEARNER_KEY, created);
+  return created;
 }
 
-function requireActiveUserId() {
+function readStoredSnapshot() {
+  if (typeof window === "undefined") {
+    return null;
+  }
+
+  try {
+    const raw = window.localStorage.getItem(LOCAL_PROGRESS_KEY);
+    if (!raw) {
+      return null;
+    }
+
+    return normalizeLearningProgressSnapshot(JSON.parse(raw) as LearningProgressSnapshot);
+  } catch {
+    return null;
+  }
+}
+
+function writeStoredSnapshot(snapshot: LearningProgressSnapshot) {
+  if (typeof window === "undefined") {
+    return;
+  }
+
+  window.localStorage.setItem(LOCAL_PROGRESS_KEY, JSON.stringify(snapshot));
+}
+
+function ensureActiveLearnerId() {
   if (!activeInsforgeUserId) {
-    throw new Error("Learning progress is not ready because no authenticated user is active.");
+    activeInsforgeUserId = readLocalLearnerId();
   }
 
   return activeInsforgeUserId;
 }
 
-async function persistSnapshot(nextSnapshot: LearningProgressSnapshot) {
-  const insforgeUserId = requireActiveUserId();
+function canSyncToServer() {
+  try {
+    const token = getInsforgeAccessToken();
+    return Boolean(token && token !== "demo-token");
+  } catch {
+    return false;
+  }
+}
 
-  persistQueue = persistQueue
-    .catch(() => progressSnapshot)
-    .then(async () => {
+async function persistSnapshot(nextSnapshot: LearningProgressSnapshot) {
+  const learnerId = ensureActiveLearnerId();
+  const localSnapshot = normalizeLearningProgressSnapshot(nextSnapshot);
+  writeStoredSnapshot(localSnapshot);
+  setSnapshot(localSnapshot);
+
+  if (!canSyncToServer()) {
+    return localSnapshot;
+  }
+
+  persistQueue = persistQueue.catch(() => readSnapshot()).then(async () => {
+    try {
       const response = await fetch("/api/learning-progress", {
         method: "PATCH",
         headers: buildAuthenticatedHeaders({
           "Content-Type": "application/json",
         }),
         body: JSON.stringify({
-          insforgeUserId,
-          snapshot: nextSnapshot,
+          insforgeUserId: learnerId,
+          snapshot: localSnapshot,
         }),
       });
+      const payload = (await response.json()) as LearningProgressResponse;
 
-      const savedSnapshot = normalizeLearningProgressSnapshot(
-        await readResponsePayload(response, nextSnapshot),
-      );
+      if (!response.ok || !payload.snapshot) {
+        return localSnapshot;
+      }
 
-      if (activeInsforgeUserId === insforgeUserId) {
+      const savedSnapshot = normalizeLearningProgressSnapshot(payload.snapshot);
+      if (activeInsforgeUserId === learnerId) {
+        writeStoredSnapshot(savedSnapshot);
         setSnapshot(savedSnapshot);
       }
 
       return savedSnapshot;
-    });
+    } catch {
+      return localSnapshot;
+    }
+  });
 
   return persistQueue;
 }
@@ -121,46 +166,53 @@ export function clearLearningProgressState() {
   activeInsforgeUserId = null;
   hydrationPromise = null;
   persistQueue = Promise.resolve(createDefaultLearningProgressSnapshot());
+  if (typeof window !== "undefined") {
+    window.localStorage.removeItem(LOCAL_PROGRESS_KEY);
+  }
   setSnapshot(createDefaultLearningProgressSnapshot());
 }
 
-export async function hydrateLearningProgress(insforgeUserId: string) {
-  if (!insforgeUserId) {
-    clearLearningProgressState();
-    return createDefaultLearningProgressSnapshot();
-  }
+export async function hydrateLearningProgress(insforgeUserId?: string | null) {
+  const learnerId = insforgeUserId || readLocalLearnerId();
 
-  if (activeInsforgeUserId !== insforgeUserId) {
-    activeInsforgeUserId = insforgeUserId;
+  if (activeInsforgeUserId !== learnerId) {
+    activeInsforgeUserId = learnerId;
     hydrationPromise = null;
     persistQueue = Promise.resolve(readSnapshot());
-    setSnapshot(createDefaultLearningProgressSnapshot());
   }
 
   if (!hydrationPromise) {
     hydrationPromise = (async () => {
-      const response = await fetch(
-        `/api/learning-progress?insforgeUserId=${encodeURIComponent(insforgeUserId)}`,
-        {
-          headers: buildAuthenticatedHeaders(),
-          method: "GET",
-          cache: "no-store",
-        },
-      );
+      const localSnapshot = readStoredSnapshot() ?? readSnapshot();
+      setSnapshot(localSnapshot);
 
-      const nextSnapshot = normalizeLearningProgressSnapshot(
-        await readResponsePayload(response, readSnapshot()),
-      );
-
-      if (activeInsforgeUserId === insforgeUserId) {
-        setSnapshot(nextSnapshot);
+      if (!canSyncToServer()) {
+        return localSnapshot;
       }
 
-      return nextSnapshot;
-    })().catch((error) => {
-      hydrationPromise = null;
-      throw error;
-    });
+      try {
+        const response = await fetch(
+          `/api/learning-progress?insforgeUserId=${encodeURIComponent(learnerId)}`,
+          {
+            headers: buildAuthenticatedHeaders(),
+            method: "GET",
+            cache: "no-store",
+          },
+        );
+        const payload = (await response.json()) as LearningProgressResponse;
+
+        if (!response.ok || !payload.snapshot || activeInsforgeUserId !== learnerId) {
+          return localSnapshot;
+        }
+
+        const nextSnapshot = normalizeLearningProgressSnapshot(payload.snapshot);
+        writeStoredSnapshot(nextSnapshot);
+        setSnapshot(nextSnapshot);
+        return nextSnapshot;
+      } catch {
+        return localSnapshot;
+      }
+    })();
   }
 
   return hydrationPromise;
