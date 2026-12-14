@@ -443,10 +443,10 @@ export const AI_COURSE_SOURCES: StrapiCourse[] = [
     accessType: "freemium",
     banner: "/characters/Nimbus_1.png",
     difficultyLevel: "Intermediate",
-    estimatedMinutes: 28,
+    estimatedMinutes: 36,
     name: "Working with AI Agents",
     shortDescription:
-      "Learn how an agent uses a model plus tools, how to give it a bounded job, and when to keep the work yourself.",
+      "Learn how an agent uses a model plus tools, when Cursor or Claude Code fits a web app, and when to keep the work yourself.",
     slug: "working-with-ai-agents",
     chapters: [
       chapter(
@@ -509,6 +509,49 @@ export const AI_COURSE_SOURCES: StrapiCourse[] = [
       chapter(
         "working-with-ai-agents",
         3,
+        "cursor-or-claude-code",
+        "Cursor or Claude Code",
+        "For a web app, a visual editor and a terminal agent fit different moments.",
+        "🖥️",
+        [
+          theory(
+            "Two tools, one web app",
+            [
+              "Cursor and Claude Code often show up on the same web app, at different moments. Cursor is the editor. You stay next to the files, see each diff, and change a layout, a style, or a component while you look at it. Inline edits and tab autocomplete make that visual pass feel immediate. You can also switch models, so the editor is not tied to one company.",
+              "Claude Code is the terminal agent. You hand it a goal, such as wiring an API, an auth flow, a database, or tests across many files, and it plans and carries out the steps. It fits builds, scripts, and jobs you want to repeat. On a long multi-step job it often spends fewer tokens than a long loop of small chats in the editor.",
+            ].join("\n\n"),
+          ),
+          matching(
+            "Which moment is which",
+            "Match each web-app job with the tool that fits it.",
+            [
+              { id: "layout", left: "Fix the spacing on a card while you look at the page", right: "Cursor" },
+              { id: "feature", left: "Add login, a database, and tests across many files from one goal", right: "Claude Code" },
+              { id: "both", left: "Scaffold the feature in the terminal, then polish the layout in the editor", right: "Both" },
+            ],
+            "The editor is for the change you want to see. The terminal agent is for the goal you want carried across files. A large feature often uses both.",
+            "A visual tweak stays in Cursor. A multi-file goal fits Claude Code. The handoff between them is the usual combo.",
+          ),
+          theory(
+            "Use both",
+            "You do not have to pick one. A common path is to let Claude Code plan and scaffold the larger change, including from the terminal inside Cursor, then use Cursor for the visual pass and the inline edits. If you want to watch every diff, start in the editor. If you want to hand off a multi-step job, start with the agent. Name the stack, such as Next.js or React, and say whether you want to review each edit or delegate the steps.",
+          ),
+          multipleChoice(
+            "Where do you start?",
+            "You are building a Next.js app. One component looks wrong. What do you open first?",
+            [
+              { id: "cursor", isCorrect: true, text: "Cursor, so you can see the diff and fix the layout in place" },
+              { id: "claude", isCorrect: false, text: "Claude Code, because every spacing tweak should be a hands-off terminal job" },
+              { id: "chat", isCorrect: false, text: "A chat with no files, then paste the page in by hand" },
+            ],
+            "A layout you can see is an editor job. Save the terminal agent for the multi-file goal.",
+            "Stay next to the component. Hand off the job when it crosses many files, not when one card looks off.",
+          ),
+        ],
+      ),
+      chapter(
+        "working-with-ai-agents",
+        4,
         "read-the-steps",
         "Read the steps",
         "Check the actions, not only the final paragraph.",
@@ -529,7 +572,7 @@ export const AI_COURSE_SOURCES: StrapiCourse[] = [
       ),
       chapter(
         "working-with-ai-agents",
-        4,
+        5,
         "keep-the-work",
         "When to keep the work",
         "Some jobs should stay with you.",
@@ -553,7 +596,7 @@ export const AI_COURSE_SOURCES: StrapiCourse[] = [
       ),
       chapter(
         "working-with-ai-agents",
-        5,
+        6,
         "connect-the-systems-you-run",
         "Connect the systems you already run",
         "An agent architect plugs into the software that already holds the record.",
