@@ -443,10 +443,10 @@ export const AI_COURSE_SOURCES: StrapiCourse[] = [
     accessType: "freemium",
     banner: "/characters/Nimbus_1.png",
     difficultyLevel: "Intermediate",
-    estimatedMinutes: 36,
+    estimatedMinutes: 44,
     name: "Working with AI Agents",
     shortDescription:
-      "Learn how an agent uses a model plus tools, when Cursor or Claude Code fits a web app, and when to keep the work yourself.",
+      "Learn how an agent uses a model plus tools, when Cursor or Claude Code fits a web app, when Nano Banana or GPT Image fits a picture, and when to keep the work yourself.",
     slug: "working-with-ai-agents",
     chapters: [
       chapter(
@@ -552,6 +552,68 @@ export const AI_COURSE_SOURCES: StrapiCourse[] = [
       chapter(
         "working-with-ai-agents",
         4,
+        "nano-banana-or-gpt-image",
+        "Nano Banana or GPT Image",
+        "For a picture, one model is stronger at a careful edit. The other often wins a poster.",
+        "🖼️",
+        [
+          theory(
+            "Two models, one picture",
+            [
+              "Nano Banana 3, released on December 8, 2026, and OpenAI's GPT Image models (2.6, and 2.5 Sunburst) get compared on the same picture. They fit different moments.",
+              "Nano Banana 3 is the better start for a targeted edit: change the part you named and leave the rest of the photo alone. One published precise-edit comparison scored it a little higher than GPT Image 2.5 Sunburst, 0.824 against 0.794. It also fits layers, a transparent background, and keeping a character, logo, or product looking the same from one revision to the next.",
+            ].join("\n\n"),
+          ),
+          matching(
+            "Which picture job is which",
+            "Match each picture job with the model that fits it.",
+            [
+              { id: "edit", left: "Change the jacket and keep the same face", right: "Nano Banana 3" },
+              { id: "poster", left: "Design a thumbnail whose headline has to be readable", right: "GPT Image" },
+              { id: "retry", left: "The first result has the wrong look, so you try the other model", right: "Try the other" },
+            ],
+            "A careful edit, a clear background, and a repeated character fit Nano Banana 3. A poster or a native high-resolution layout often fits GPT Image. Taste is allowed to break the tie.",
+            "Keep the edit with Nano Banana 3. Send the layout to GPT Image. If you dislike the look, switch.",
+          ),
+          theory(
+            "A poster, a look, and a clock",
+            [
+              "GPT Image is the better start when the job is a layout. Reviewers often prefer it for posters, thumbnails, and designs where the words have to be readable. GPT Image 2.6 draws a native 4K image, rather than stretching a smaller picture up to that size. Plenty of people also prefer its look, its realism, or how closely it follows the prompt. Blind preference votes split.",
+              "Several side-by-side tests found Nano Banana 3 faster and cheaper per image. In one of them a picture took about 22 to 25 seconds, against about 104 to 108 seconds for the GPT Image model in that same test. Nano Banana 3 can upscale toward 8K, but reviewers say it draws natively up to about 2K and enlarges the rest. It is not painting every pixel at 8K.",
+            ].join("\n\n"),
+          ),
+          theory(
+            "Pick the picture job",
+            "If you are revising one photo, keeping a mascot consistent, or placing a logo on a transparent background, start with Nano Banana 3. If you are designing a poster, a thumbnail, or an image that should be drawn at full size, start with GPT Image. Name what must stay the same, and what may change. Scores, speeds, and prices move, so treat a leaderboard as a hint and check the picture yourself.",
+          ),
+          multipleChoice(
+            "Where do you start?",
+            "You need three pictures of the same mascot, and the background has to be empty. What do you open first?",
+            [
+              {
+                id: "banana",
+                isCorrect: true,
+                text: "Nano Banana 3, because consistency and a transparent background are the job",
+              },
+              {
+                id: "gpt",
+                isCorrect: false,
+                text: "GPT Image, because every picture should start as a poster layout",
+              },
+              {
+                id: "words",
+                isCorrect: false,
+                text: "A written description of the mascot, with no image at all",
+              },
+            ],
+            "A repeated character on a clear background is an edit-and-reuse job. Save the layout model for a poster.",
+            "Ask for the same mascot and an empty background. A poster model is the wrong first tool, and a description is not the picture.",
+          ),
+        ],
+      ),
+      chapter(
+        "working-with-ai-agents",
+        5,
         "read-the-steps",
         "Read the steps",
         "Check the actions, not only the final paragraph.",
@@ -572,7 +634,7 @@ export const AI_COURSE_SOURCES: StrapiCourse[] = [
       ),
       chapter(
         "working-with-ai-agents",
-        5,
+        6,
         "keep-the-work",
         "When to keep the work",
         "Some jobs should stay with you.",
@@ -596,7 +658,7 @@ export const AI_COURSE_SOURCES: StrapiCourse[] = [
       ),
       chapter(
         "working-with-ai-agents",
-        6,
+        7,
         "connect-the-systems-you-run",
         "Connect the systems you already run",
         "An agent architect plugs into the software that already holds the record.",

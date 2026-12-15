@@ -20,7 +20,7 @@ type StrapiListResponse<TDocument> = {
 
 function freemiumFreeChapterCount(slug: string) {
   if (slug === "working-with-ai-agents") {
-    return FREEMIUM_FREE_CHAPTER_COUNT + 1;
+    return FREEMIUM_FREE_CHAPTER_COUNT + 2;
   }
 
   return FREEMIUM_FREE_CHAPTER_COUNT;

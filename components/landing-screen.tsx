@@ -69,7 +69,7 @@ const COMPANIONS = [
     evolvedImage: "/characters/Nimbus.png",
     accent: "bg-[#f9f2ff] border-[#a855f7]/20 text-[#701a75]",
     color: "#a855f7",
-    courses: ["Working with AI Agents", "Cursor or Claude Code", "Read the steps"]
+    courses: ["Working with AI Agents", "Nano Banana or GPT Image", "Read the steps"]
   },
   {
     name: "Pip",
@@ -124,8 +124,8 @@ const START_COURSES = [
   },
   {
     name: "Working with AI Agents",
-    detail: "Compare Cursor and Claude Code, then read the steps an agent takes.",
-    meta: "Intermediate · 36 min",
+    detail: "Compare coding tools and image models, then read the steps an agent takes.",
+    meta: "Intermediate · 44 min",
     href: "/courses/working-with-ai-agents",
   },
   {
