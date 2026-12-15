@@ -1,6 +1,13 @@
 import { NextResponse } from "next/server";
 import { differenceInCalendarDays, parseISO } from "date-fns";
 
+import {
+  authErrorResponse,
+  forbiddenUserResponse,
+  requireAuthenticatedInsforgeUser,
+  sameAuthenticatedUser,
+} from "@/lib/server-insforge-auth";
+
 type StrapiAppUserDocument = {
   documentId: string;
   displayName?: string | null;
@@ -138,13 +145,7 @@ function getDisplayName(user: StrapiAppUserDocument) {
     return trimmedDisplayName;
   }
 
-  const trimmedEmail = user.email?.trim();
-
-  if (trimmedEmail) {
-    return trimmedEmail;
-  }
-
-  return "Anonymous learner";
+  return "Learner";
 }
 
 function getNonNegativeInteger(value: unknown, fallback = 0) {
@@ -265,15 +266,15 @@ function buildSummary(
 
 export async function GET(request: Request) {
   try {
+    const user = await requireAuthenticatedInsforgeUser(request);
     const { searchParams } = new URL(request.url);
-    const insforgeUserId = searchParams.get("insforgeUserId");
+    const requestedUserId = searchParams.get("insforgeUserId");
 
-    if (!insforgeUserId) {
-      return NextResponse.json(
-        { error: "Missing insforgeUserId query parameter." },
-        { status: 400 },
-      );
+    if (requestedUserId && !sameAuthenticatedUser(user, requestedUserId)) {
+      return forbiddenUserResponse();
     }
+
+    const insforgeUserId = user.id;
 
     const [users, courseProgressDocuments] = await Promise.all([
       listAllAppUsers(),
@@ -299,6 +300,11 @@ export async function GET(request: Request) {
       summary,
     });
   } catch (error) {
+    const unauthorized = authErrorResponse(error);
+    if (unauthorized) {
+      return unauthorized;
+    }
+
     return NextResponse.json(
       {
         error:

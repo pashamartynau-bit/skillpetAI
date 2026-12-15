@@ -10,7 +10,12 @@ import {
   type LearningProgressSnapshot,
   type LearningWallet,
 } from "@/lib/learning-progress-shared";
-import { getAuthenticatedInsforgeUser } from "@/lib/server-insforge-auth";
+import {
+  authErrorResponse,
+  forbiddenUserResponse,
+  requireAuthenticatedInsforgeUser,
+  sameAuthenticatedUser,
+} from "@/lib/server-insforge-auth";
 import {
   findAppUserBillingByInsforgeId,
   getCourseAccessSnapshotByDocumentId,
@@ -280,17 +285,15 @@ function buildUserCourseProgressPayload(
 
 export async function GET(request: Request) {
   try {
+    const authenticatedUser = await requireAuthenticatedInsforgeUser(request);
     const { searchParams } = new URL(request.url);
-    const authenticatedUser = await getAuthenticatedInsforgeUser(request);
     const requestedUserId = searchParams.get("insforgeUserId");
-    const insforgeUserId = authenticatedUser?.id ?? requestedUserId;
 
-    if (!insforgeUserId) {
-      return NextResponse.json(
-        { error: "Missing insforgeUserId query parameter." },
-        { status: 400 },
-      );
+    if (requestedUserId && !sameAuthenticatedUser(authenticatedUser, requestedUserId)) {
+      return forbiddenUserResponse();
     }
+
+    const insforgeUserId = authenticatedUser.id;
 
     if (!process.env.STRAPI_API_TOKEN) {
       return NextResponse.json({ snapshot: createDefaultLearningProgressSnapshot() });
@@ -305,6 +308,11 @@ export async function GET(request: Request) {
       snapshot: toSnapshot(appUser, courseProgressDocuments),
     });
   } catch (error) {
+    const unauthorized = authErrorResponse(error);
+    if (unauthorized) {
+      return unauthorized;
+    }
+
     return NextResponse.json(
       {
         error:
@@ -319,8 +327,8 @@ export async function GET(request: Request) {
 
 export async function PATCH(request: Request) {
   try {
+    const authenticatedUser = await requireAuthenticatedInsforgeUser(request);
     const body = await request.json();
-    const authenticatedUser = await getAuthenticatedInsforgeUser(request);
 
     if (!isLearningProgressPayload(body)) {
       return NextResponse.json(
@@ -329,11 +337,8 @@ export async function PATCH(request: Request) {
       );
     }
 
-    if (authenticatedUser && authenticatedUser.id !== body.insforgeUserId) {
-      return NextResponse.json(
-        { error: "Authenticated user does not match the supplied learning progress payload." },
-        { status: 403 },
-      );
+    if (!sameAuthenticatedUser(authenticatedUser, body.insforgeUserId)) {
+      return forbiddenUserResponse();
     }
 
     const snapshot = normalizeLearningProgressSnapshot(body.snapshot);
@@ -341,18 +346,16 @@ export async function PATCH(request: Request) {
     if (!process.env.STRAPI_API_TOKEN) {
       return NextResponse.json({ snapshot });
     }
-    const billingDocument = authenticatedUser
-      ? await findAppUserBillingByInsforgeId(authenticatedUser.id)
-      : null;
+    const billingDocument = await findAppUserBillingByInsforgeId(authenticatedUser.id);
     const subscriptionStatus = billingDocument?.stripeSubscriptionStatus ?? null;
     const [existingAppUser, existingCourseProgressDocuments] = await Promise.all([
-      findAppUserByInsforgeId(body.insforgeUserId),
-      listUserCourseProgressByInsforgeId(body.insforgeUserId),
+      findAppUserByInsforgeId(authenticatedUser.id),
+      listUserCourseProgressByInsforgeId(authenticatedUser.id),
     ]);
 
     const appUserPayload = JSON.stringify({
       data: {
-        insforgeUserId: body.insforgeUserId,
+        insforgeUserId: authenticatedUser.id,
         ...buildAppUserWalletPayload(snapshot.wallet),
       },
     });
@@ -403,7 +406,7 @@ export async function PATCH(request: Request) {
 
     for (const courseId of targetCourseIds) {
       const payload = JSON.stringify(
-        buildUserCourseProgressPayload(body.insforgeUserId, courseId, snapshot),
+        buildUserCourseProgressPayload(authenticatedUser.id, courseId, snapshot),
       );
       const existingDocument = existingByCourseId.get(courseId);
 
@@ -427,14 +430,19 @@ export async function PATCH(request: Request) {
     }
 
     const [updatedAppUser, updatedCourseProgressDocuments] = await Promise.all([
-      findAppUserByInsforgeId(body.insforgeUserId),
-      listUserCourseProgressByInsforgeId(body.insforgeUserId),
+      findAppUserByInsforgeId(authenticatedUser.id),
+      listUserCourseProgressByInsforgeId(authenticatedUser.id),
     ]);
 
     return NextResponse.json({
       snapshot: toSnapshot(updatedAppUser, updatedCourseProgressDocuments),
     });
   } catch (error) {
+    const unauthorized = authErrorResponse(error);
+    if (unauthorized) {
+      return unauthorized;
+    }
+
     return NextResponse.json(
       {
         error:

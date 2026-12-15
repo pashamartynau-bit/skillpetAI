@@ -15,7 +15,7 @@ import {
 } from "lucide-react";
 import type { UserSchema } from "@insforge/sdk";
 import { ThemeToggle } from "@/components/theme-toggle";
-import { DIGITAL_TRUST_PATH, FUTURE_SKILL_PATH } from "@/lib/ai-courses";
+import { DIGITAL_TRUST_PATH, FUTURE_SKILL_PATH } from "@/lib/course-paths";
 import { getInsforgeBrowserClient } from "@/lib/insforge-browser";
 import { cn } from "@/lib/utils";
 
@@ -49,7 +49,7 @@ const COMPANIONS = [
     evolvedImage: "/characters/Kumo.png",
     accent: "bg-[#f4f7ff] border-[#5b8cff]/20 text-[#2c5ebd]",
     color: "#5b8cff",
-    courses: ["Working with AI Agents", "A model plus tools", "Bound the job"]
+    courses: ["Working with AI Agents", "Cursor or Claude Code", "Bound the job"]
   },
   {
     name: "Milo",
@@ -69,7 +69,7 @@ const COMPANIONS = [
     evolvedImage: "/characters/Nimbus.png",
     accent: "bg-[#f9f2ff] border-[#a855f7]/20 text-[#701a75]",
     color: "#a855f7",
-    courses: ["Working with AI Agents", "Read the steps", "When to keep the work"]
+    courses: ["Working with AI Agents", "Nano Banana or GPT Image", "Read the steps"]
   },
   {
     name: "Pip",
@@ -124,8 +124,8 @@ const START_COURSES = [
   },
   {
     name: "Working with AI Agents",
-    detail: "Give a model tools, then read the steps it takes.",
-    meta: "Intermediate · 28 min",
+    detail: "Compare coding tools and image models, then read the steps an agent takes.",
+    meta: "Intermediate · 44 min",
     href: "/courses/working-with-ai-agents",
   },
   {

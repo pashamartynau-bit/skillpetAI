@@ -1,6 +1,11 @@
 import { NextResponse } from "next/server";
 
 import type { SyncedAuthUser } from "@/lib/auth-user";
+import {
+  authErrorResponse,
+  forbiddenUserResponse,
+  requireAuthenticatedInsforgeUser,
+} from "@/lib/server-insforge-auth";
 
 type StrapiDocument = {
   documentId: string;
@@ -107,8 +112,17 @@ function buildStrapiPayload(user: SyncedAuthUser) {
   };
 }
 
+function emailsMatch(left: string, right: string | null | undefined) {
+  if (!right) {
+    return false;
+  }
+
+  return left.trim().toLowerCase() === right.trim().toLowerCase();
+}
+
 export async function POST(request: Request) {
   try {
+    const user = await requireAuthenticatedInsforgeUser(request);
     const body = await request.json();
 
     if (!isSyncedAuthUser(body)) {
@@ -118,17 +132,29 @@ export async function POST(request: Request) {
       );
     }
 
+    const email = user.email ?? "";
+
+    if (!email || body.insforgeUserId !== user.id || !emailsMatch(body.email, email)) {
+      return forbiddenUserResponse();
+    }
+
+    const syncedUser: SyncedAuthUser = {
+      ...body,
+      email,
+      insforgeUserId: user.id,
+    };
+
     try {
       if (!STRAPI_API_TOKEN) {
         return NextResponse.json({
           ok: true,
           operation: "demo-mode",
-          documentId: `demo-${body.insforgeUserId}`,
+          documentId: `demo-${syncedUser.insforgeUserId}`,
         });
       }
 
-      const existingDocument = await findExistingDocument(body);
-      const payload = JSON.stringify(buildStrapiPayload(body));
+      const existingDocument = await findExistingDocument(syncedUser);
+      const payload = JSON.stringify(buildStrapiPayload(syncedUser));
 
       if (existingDocument) {
         const updated = await strapiFetch<{ data: StrapiDocument }>(
@@ -172,6 +198,11 @@ export async function POST(request: Request) {
       );
     }
   } catch (error) {
+    const unauthorized = authErrorResponse(error);
+    if (unauthorized) {
+      return unauthorized;
+    }
+
     return NextResponse.json(
       {
         error:

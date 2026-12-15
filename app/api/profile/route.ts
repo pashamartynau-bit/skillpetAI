@@ -5,6 +5,12 @@ import type {
   AppUserSettings,
   SelectedCharacter,
 } from "@/lib/app-user-profile";
+import {
+  authErrorResponse,
+  forbiddenUserResponse,
+  requireAuthenticatedInsforgeUser,
+  sameAuthenticatedUser,
+} from "@/lib/server-insforge-auth";
 
 type StrapiDocument = {
   documentId: string;
@@ -187,27 +193,25 @@ function toAppUserProfile(document: StrapiDocument): AppUserProfile {
 
 export async function GET(request: Request) {
   try {
+    const user = await requireAuthenticatedInsforgeUser(request);
     const { searchParams } = new URL(request.url);
-    const insforgeUserId = searchParams.get("insforgeUserId");
+    const requestedUserId = searchParams.get("insforgeUserId");
 
-    if (!insforgeUserId) {
-      return NextResponse.json(
-        { error: "Missing insforgeUserId query parameter." },
-        { status: 400 },
-      );
+    if (requestedUserId && !sameAuthenticatedUser(user, requestedUserId)) {
+      return forbiddenUserResponse();
     }
 
     try {
       if (!STRAPI_API_TOKEN) {
         throw new Error("Missing STRAPI_API_TOKEN.");
       }
-      const user = await findUserByInsforgeId(insforgeUserId);
+      const profileDocument = await findUserByInsforgeId(user.id);
 
-      if (!user) {
+      if (!profileDocument) {
         return NextResponse.json({ error: "User profile not found." }, { status: 404 });
       }
 
-      return NextResponse.json({ profile: toAppUserProfile(user) });
+      return NextResponse.json({ profile: toAppUserProfile(profileDocument) });
     } catch (strapiError) {
       console.error("Failed to fetch profile from Strapi:", strapiError);
       return NextResponse.json(
@@ -221,6 +225,11 @@ export async function GET(request: Request) {
       );
     }
   } catch (error) {
+    const unauthorized = authErrorResponse(error);
+    if (unauthorized) {
+      return unauthorized;
+    }
+
     return NextResponse.json(
       {
         error:
@@ -235,6 +244,7 @@ export async function GET(request: Request) {
 
 export async function PATCH(request: Request) {
   try {
+    const user = await requireAuthenticatedInsforgeUser(request);
     const body = await request.json();
 
     if (!isProfileUpdatePayload(body)) {
@@ -244,12 +254,16 @@ export async function PATCH(request: Request) {
       );
     }
 
+    if (!sameAuthenticatedUser(user, body.insforgeUserId)) {
+      return forbiddenUserResponse();
+    }
+
     try {
       if (!STRAPI_API_TOKEN) {
         throw new Error("Missing STRAPI_API_TOKEN.");
       }
 
-      const existingUser = await findUserByInsforgeId(body.insforgeUserId);
+      const existingUser = await findUserByInsforgeId(user.id);
 
       if (!existingUser) {
         return NextResponse.json({ error: "User profile not found." }, { status: 404 });
@@ -279,6 +293,11 @@ export async function PATCH(request: Request) {
       );
     }
   } catch (error) {
+    const unauthorized = authErrorResponse(error);
+    if (unauthorized) {
+      return unauthorized;
+    }
+
     return NextResponse.json(
       {
         error:

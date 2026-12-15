@@ -14,11 +14,19 @@ export default function CoursesLayout({
   useEffect(() => {
     let cancelled = false;
     async function init() {
+      let learnerId: string | null = null;
+
       try {
         const client = getInsforgeBrowserClient();
         const { data } = await client.auth.getCurrentUser();
-        if (data?.user && !cancelled) {
-          await hydrateLearningProgress(data.user.id);
+        learnerId = data?.user?.id ?? null;
+      } catch (error) {
+        console.error("Failed to read the signed-in learner:", error);
+      }
+
+      try {
+        if (!cancelled) {
+          await hydrateLearningProgress(learnerId);
         }
       } catch (error) {
         console.error("Failed to hydrate learning progress on courses layout:", error);

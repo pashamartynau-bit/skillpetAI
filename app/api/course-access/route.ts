@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 
+import { omitAllLessonContent, omitLockedLessonContent } from "@/lib/course-redaction";
 import { getAuthenticatedInsforgeUser } from "@/lib/server-insforge-auth";
 import {
   findAppUserBillingByInsforgeId,
@@ -42,7 +43,7 @@ export async function GET(request: Request) {
             access: {
               ...chapterSnapshot,
               chapter: null,
-              course: chapterSnapshot.course,
+              course: omitAllLessonContent(chapterSnapshot.course),
             },
             error: chapterSnapshot.lockedReason ?? "This chapter is locked.",
           },
@@ -51,7 +52,13 @@ export async function GET(request: Request) {
       }
 
       return NextResponse.json({
-        access: chapterSnapshot,
+        access: {
+          ...chapterSnapshot,
+          course: omitLockedLessonContent(
+            chapterSnapshot.course,
+            new Set(chapterSnapshot.unlockedChapterIds),
+          ),
+        },
       });
     }
 
@@ -62,7 +69,13 @@ export async function GET(request: Request) {
     }
 
     return NextResponse.json({
-      access: courseSnapshot,
+      access: {
+        ...courseSnapshot,
+        course: omitLockedLessonContent(
+          courseSnapshot.course,
+          new Set(courseSnapshot.unlockedChapterIds),
+        ),
+      },
     });
   } catch (error) {
     return NextResponse.json(

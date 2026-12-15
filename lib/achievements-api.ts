@@ -1,3 +1,5 @@
+import { buildAuthenticatedHeaders } from "@/lib/authenticated-fetch";
+
 export type AchievementSummary = {
   hearts: number;
   maxStreak: number;
@@ -26,6 +28,7 @@ export async function fetchAchievements(insforgeUserId: string) {
     `/api/achievements?insforgeUserId=${encodeURIComponent(insforgeUserId)}`,
     {
       method: "GET",
+      headers: buildAuthenticatedHeaders(),
       cache: "no-store",
     },
   );

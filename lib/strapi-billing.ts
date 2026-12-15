@@ -18,6 +18,14 @@ type StrapiListResponse<TDocument> = {
   data: TDocument[];
 };
 
+function freemiumFreeChapterCount(slug: string) {
+  if (slug === "working-with-ai-agents") {
+    return FREEMIUM_FREE_CHAPTER_COUNT + 2;
+  }
+
+  return FREEMIUM_FREE_CHAPTER_COUNT;
+}
+
 type StrapiSingleResponse<TDocument> = {
   data: TDocument;
 };
@@ -200,7 +208,7 @@ export async function getCourseAccessSnapshot(
 
   if (courseAccessType === "freemium" && !hasActiveSubscription) {
     unlockedChapterIds = course.chapters
-      .slice(0, FREEMIUM_FREE_CHAPTER_COUNT)
+      .slice(0, freemiumFreeChapterCount(course.slug))
       .map((chapter) => chapter.id);
     lockedReason = "Upgrade to unlock all chapters in this freemium course.";
   }
@@ -268,7 +276,7 @@ export async function getCourseAccessSnapshotByDocumentId(
 
   if (courseAccessType === "freemium" && !hasActiveSubscription) {
     unlockedChapterIds = course.chapters
-      .slice(0, FREEMIUM_FREE_CHAPTER_COUNT)
+      .slice(0, freemiumFreeChapterCount(course.slug))
       .map((chapter) => chapter.id);
     lockedReason = "Upgrade to unlock all chapters in this freemium course.";
   }

@@ -443,10 +443,10 @@ export const AI_COURSE_SOURCES: StrapiCourse[] = [
     accessType: "freemium",
     banner: "/characters/Nimbus_1.png",
     difficultyLevel: "Intermediate",
-    estimatedMinutes: 28,
+    estimatedMinutes: 44,
     name: "Working with AI Agents",
     shortDescription:
-      "Learn how an agent uses a model plus tools, how to give it a bounded job, and when to keep the work yourself.",
+      "Learn how an agent uses a model plus tools, when Cursor or Claude Code fits a web app, when Nano Banana or GPT Image fits a picture, and when to keep the work yourself.",
     slug: "working-with-ai-agents",
     chapters: [
       chapter(
@@ -509,6 +509,111 @@ export const AI_COURSE_SOURCES: StrapiCourse[] = [
       chapter(
         "working-with-ai-agents",
         3,
+        "cursor-or-claude-code",
+        "Cursor or Claude Code",
+        "For a web app, a visual editor and a terminal agent fit different moments.",
+        "🖥️",
+        [
+          theory(
+            "Two tools, one web app",
+            [
+              "Cursor and Claude Code often show up on the same web app, at different moments. Cursor is the editor. You stay next to the files, see each diff, and change a layout, a style, or a component while you look at it. Inline edits and tab autocomplete make that visual pass feel immediate. You can also switch models, so the editor is not tied to one company.",
+              "Claude Code is the terminal agent. You hand it a goal, such as wiring an API, an auth flow, a database, or tests across many files, and it plans and carries out the steps. It fits builds, scripts, and jobs you want to repeat. On a long multi-step job it often spends fewer tokens than a long loop of small chats in the editor.",
+            ].join("\n\n"),
+          ),
+          matching(
+            "Which moment is which",
+            "Match each web-app job with the tool that fits it.",
+            [
+              { id: "layout", left: "Fix the spacing on a card while you look at the page", right: "Cursor" },
+              { id: "feature", left: "Add login, a database, and tests across many files from one goal", right: "Claude Code" },
+              { id: "both", left: "Scaffold the feature in the terminal, then polish the layout in the editor", right: "Both" },
+            ],
+            "The editor is for the change you want to see. The terminal agent is for the goal you want carried across files. A large feature often uses both.",
+            "A visual tweak stays in Cursor. A multi-file goal fits Claude Code. The handoff between them is the usual combo.",
+          ),
+          theory(
+            "Use both",
+            "You do not have to pick one. A common path is to let Claude Code plan and scaffold the larger change, including from the terminal inside Cursor, then use Cursor for the visual pass and the inline edits. If you want to watch every diff, start in the editor. If you want to hand off a multi-step job, start with the agent. Name the stack, such as Next.js or React, and say whether you want to review each edit or delegate the steps.",
+          ),
+          multipleChoice(
+            "Where do you start?",
+            "You are building a Next.js app. One component looks wrong. What do you open first?",
+            [
+              { id: "cursor", isCorrect: true, text: "Cursor, so you can see the diff and fix the layout in place" },
+              { id: "claude", isCorrect: false, text: "Claude Code, because every spacing tweak should be a hands-off terminal job" },
+              { id: "chat", isCorrect: false, text: "A chat with no files, then paste the page in by hand" },
+            ],
+            "A layout you can see is an editor job. Save the terminal agent for the multi-file goal.",
+            "Stay next to the component. Hand off the job when it crosses many files, not when one card looks off.",
+          ),
+        ],
+      ),
+      chapter(
+        "working-with-ai-agents",
+        4,
+        "nano-banana-or-gpt-image",
+        "Nano Banana or GPT Image",
+        "For a picture, one model is stronger at a careful edit. The other often wins a poster.",
+        "🖼️",
+        [
+          theory(
+            "Two models, one picture",
+            [
+              "Nano Banana 3, released on December 8, 2026, and OpenAI's GPT Image models (2.6, and 2.5 Sunburst) get compared on the same picture. They fit different moments.",
+              "Nano Banana 3 is the better start for a targeted edit: change the part you named and leave the rest of the photo alone. One published precise-edit comparison scored it a little higher than GPT Image 2.5 Sunburst, 0.824 against 0.794. It also fits layers, a transparent background, and keeping a character, logo, or product looking the same from one revision to the next.",
+            ].join("\n\n"),
+          ),
+          matching(
+            "Which picture job is which",
+            "Match each picture job with the model that fits it.",
+            [
+              { id: "edit", left: "Change the jacket and keep the same face", right: "Nano Banana 3" },
+              { id: "poster", left: "Design a thumbnail whose headline has to be readable", right: "GPT Image" },
+              { id: "retry", left: "The first result has the wrong look, so you try the other model", right: "Try the other" },
+            ],
+            "A careful edit, a clear background, and a repeated character fit Nano Banana 3. A poster or a native high-resolution layout often fits GPT Image. Taste is allowed to break the tie.",
+            "Keep the edit with Nano Banana 3. Send the layout to GPT Image. If you dislike the look, switch.",
+          ),
+          theory(
+            "A poster, a look, and a clock",
+            [
+              "GPT Image is the better start when the job is a layout. Reviewers often prefer it for posters, thumbnails, and designs where the words have to be readable. GPT Image 2.6 draws a native 4K image, rather than stretching a smaller picture up to that size. Plenty of people also prefer its look, its realism, or how closely it follows the prompt. Blind preference votes split.",
+              "Several side-by-side tests found Nano Banana 3 faster and cheaper per image. In one of them a picture took about 22 to 25 seconds, against about 104 to 108 seconds for the GPT Image model in that same test. Nano Banana 3 can upscale toward 8K, but reviewers say it draws natively up to about 2K and enlarges the rest. It is not painting every pixel at 8K.",
+            ].join("\n\n"),
+          ),
+          theory(
+            "Pick the picture job",
+            "If you are revising one photo, keeping a mascot consistent, or placing a logo on a transparent background, start with Nano Banana 3. If you are designing a poster, a thumbnail, or an image that should be drawn at full size, start with GPT Image. Name what must stay the same, and what may change. Scores, speeds, and prices move, so treat a leaderboard as a hint and check the picture yourself.",
+          ),
+          multipleChoice(
+            "Where do you start?",
+            "You need three pictures of the same mascot, and the background has to be empty. What do you open first?",
+            [
+              {
+                id: "banana",
+                isCorrect: true,
+                text: "Nano Banana 3, because consistency and a transparent background are the job",
+              },
+              {
+                id: "gpt",
+                isCorrect: false,
+                text: "GPT Image, because every picture should start as a poster layout",
+              },
+              {
+                id: "words",
+                isCorrect: false,
+                text: "A written description of the mascot, with no image at all",
+              },
+            ],
+            "A repeated character on a clear background is an edit-and-reuse job. Save the layout model for a poster.",
+            "Ask for the same mascot and an empty background. A poster model is the wrong first tool, and a description is not the picture.",
+          ),
+        ],
+      ),
+      chapter(
+        "working-with-ai-agents",
+        5,
         "read-the-steps",
         "Read the steps",
         "Check the actions, not only the final paragraph.",
@@ -529,7 +634,7 @@ export const AI_COURSE_SOURCES: StrapiCourse[] = [
       ),
       chapter(
         "working-with-ai-agents",
-        4,
+        6,
         "keep-the-work",
         "When to keep the work",
         "Some jobs should stay with you.",
@@ -553,7 +658,7 @@ export const AI_COURSE_SOURCES: StrapiCourse[] = [
       ),
       chapter(
         "working-with-ai-agents",
-        5,
+        7,
         "connect-the-systems-you-run",
         "Connect the systems you already run",
         "An agent architect plugs into the software that already holds the record.",
@@ -1811,82 +1916,4 @@ export const AI_COURSE_SOURCES: StrapiCourse[] = [
   }),
 ];
 
-export const FUTURE_SKILL_PATH = [
-  {
-    name: "Systems Thinking & Architecture",
-    href: "/courses/systems-thinking-architecture",
-    horizon: "5–15 yrs",
-    score: 9.5,
-    help: "Seeing how pieces fit together when AI generates parts fast",
-  },
-  {
-    name: "Verification, Testing & Security",
-    href: "/courses/verification-testing-security",
-    horizon: "5–15 yrs",
-    score: 9.5,
-    help: "Catching bugs, bias, and security flaws before users hit them",
-  },
-  {
-    name: "AI Agent & Workflow Design",
-    href: "/courses/ai-agent-workflow-design",
-    horizon: "5–10 yrs",
-    score: 9,
-    help: "Turning repetitive multi-step work into reliable automated pipelines",
-  },
-  {
-    name: "Domain Expertise & Problem Framing",
-    href: "/courses/domain-expertise-problem-framing",
-    horizon: "5–15 yrs",
-    score: 9,
-    help: "Knowing the right problem to solve in a specific industry",
-  },
-  {
-    name: "Communication, Trust & Leadership",
-    href: "/courses/communication-trust-leadership",
-    horizon: "5–15 yrs",
-    score: 8.5,
-    help: "Aligning people, negotiating trade-offs, and owning outcomes",
-  },
-  {
-    name: "Hands-On & Trade Skills",
-    href: "/courses/hands-on-trade-skills",
-    horizon: "5–15 yrs",
-    score: 8.5,
-    help: "Unpredictable real-world work resists pure software automation",
-  },
-] as const;
-
-export const DIGITAL_TRUST_PATH = [
-  {
-    name: "AI Agent & Workflow Architects",
-    href: "/courses/ai-agent-workflow-architecture",
-    growth: null,
-    signal: "Design demand",
-    growthNote: "Connect agents to software you already run",
-    help: "Orchestrate multi-agent systems with one permission per job and a person at the stop",
-  },
-  {
-    name: "AI Governance, Compliance & Safety",
-    href: "/courses/ai-governance-compliance-safety",
-    growth: null,
-    signal: "Tightening rules",
-    growthNote: "Bias, provenance, and a signed check",
-    help: "Test models for bias, trace data, and use AI to prepare an audit you still sign",
-  },
-  {
-    name: "Data & Research Science",
-    href: "/courses/data-science-research-with-ai",
-    growth: 35,
-    signal: "35%",
-    growthNote: "Data scientists. Research scientists: 22%",
-    help: "Own the question and the metric. Let AI draft the measurement, not the result",
-  },
-  {
-    name: "Cybersecurity & Digital Trust",
-    href: "/courses/cybersecurity-digital-trust",
-    growth: 21,
-    signal: "21%",
-    growthNote: "Information security analysts, through 2035",
-    help: "Verify every request, catch a deepfake, and secure systems that act on their own",
-  },
-] as const;
+export { DIGITAL_TRUST_PATH, FUTURE_SKILL_PATH } from "@/lib/course-paths";
